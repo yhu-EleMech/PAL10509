@@ -1,0 +1,87 @@
+<main>
+  <section class="secondaryBackground">
+    <!-- 5" Screen -->
+    <div *ngIf="config?.fiveInchScreenUsed">
+      <div class="container-fluid secondaryBackground">
+        <!-- Receipt Text -->
+        <div *ngIf="showReceiptText">
+          <!-- Thank You -->
+          <div class="row justify-content-center" style="margin-top: 130px;">
+            <div class="col text-center">
+              <span class="fiveInchScreenThankYou text-white">THANK YOU</span>
+            </div>
+          </div>
+          <!-- Receipt -->
+          <div class="row justify-content-center">
+            <div class="col text-center">
+              <span class="fiveInchScreenRegular">please take
+                your receipt</span>
+            </div>
+          </div>
+        </div>
+        <!-- Delayed Receipt Text -->
+        <div *ngIf="showDelayedReceiptText">
+          <!-- Thank You -->
+          <div class="row justify-content-center" style="margin-top: 130px;">
+            <div class="col text-center">
+              <span class="fiveInchScreenThankYou text-white">THANK YOU</span>
+            </div>
+          </div>
+          <!-- Delayed Receipt -->
+          <div class="row justify-content-center">
+            <div class="col text-center">
+              <span class="fiveInchScreenRegular">please wait for receipt</span>
+            </div>
+          </div>
+        </div>
+        <!-- Custom Message -->
+        <div *ngIf="showCustomMessage">
+          <div class="row justify-content-center" style="margin-top: 140px;">
+            <div class="col text-center">
+              <span class="fiveInchScreenCustomMsg portalogicBlue">{{ customMessage }}</span>
+            </div>
+          </div>
+        </div>
+        <!-- Regular Text -->
+        <div *ngIf="showRegularText">
+          <div class="row justify-content-center">
+            <div class="col text-center">
+              <span class="fiveInchScreenThankYou text-white">THANK YOU</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 10" Screen -->
+    <div *ngIf="config?.tenInchScreenUsed">
+      <div *ngIf="showReceiptText">
+        <div class="container-fluid">
+          <!-- Thank You -->
+          <div class="row justify-content-center" style="margin-top: 210px;">
+            <div class="col text-center">
+              <span class="tenInchScreenThankYou portalogicBlue">THANK YOU</span>
+            </div>
+          </div>
+          <!-- Receipt -->
+          <div class="row justify-content-center">
+            <div class="col text-center">
+              <span class="tenInchScreenRegular">please take
+                your receipt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="!showReceiptText">
+        <div class="container-fluid">
+          <!-- Thank You -->
+          <div class="row justify-content-center" style="margin-top: 280px;">
+            <!-- Thank You -->
+            <div class="col text-center">
+              <span class="tenInchScreenThankYou portalogicBlue">THANK YOU</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

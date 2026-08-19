@@ -1,0 +1,182 @@
+<main>
+  <section class="secondaryBackground">
+    <div class="backgroundBlur">
+      <!-- 5" Screen -->
+      <div *ngIf="config?.fiveInchScreenUsed">
+        <div *ngIf="config?.keypadUsed">
+          <div *ngIf="config?.printerUsed">
+            <div class="container-fluid">
+              <!-- Header -->
+              <div class="row justify-content-center">
+                <div class="col text-center portalogicBlue">
+                  <span class="fiveInchScreenBold no-cursor noselect">PRINT RECEIPT?</span>
+                </div>
+              </div>
+              <!-- Yes Button -->
+              <div class="row justify-content-center" style="margin-top: 90px;">
+                <!-- Start -->
+                <div class="col-4 text-center">
+                  <img src="assets/Start_button.png" class="fiveInchScreenKeypadButtonLarge" />
+                </div>
+                <!-- Yes -->
+                <div class="col-2 text-center">
+                  <span class="fiveInchScreenRegular">Yes</span>
+                </div>
+              </div>
+              <!-- No Button -->
+              <div class="row justify-content-center mt-4">
+                <div class="col-4 text-center">
+                  <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButtonLarge" />
+                </div>
+                <!-- No -->
+                <div class="col-2 text-center">
+                  <span class="fiveInchScreenRegular">No</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="!config?.keypadUsed">
+          <div *ngIf="!config?.printerUsed">
+            <div class="container-fluid receipt-container">
+              <!-- Header -->
+              <div class="row justify-content-center">
+                <div class="col text-center main-text">
+                  <span class="fiveInchScreenBold no-cursor noselect" style="font-size: 56pt !important">TRANSACTION
+                    SUCCESSFUL</span>
+                </div>
+              </div>
+              <div class="receipt-area" style="height: 80vh !important;">
+                <div class="mx-auto receipt-box" style="margin-top: 1.5rem;">
+                  <div class="receipt-card">
+                    <!--Units -->
+                    <div class="row justify-content-center">
+                      <h4 class="receipt-text no-cursor noselect"
+                        style="text-align: center; text-transform: uppercase;">Receipt</h4>
+                      <div class="col-8">
+                        <span class="fiveInchScreenMedium receipt-text no-cursor noselect"
+                          style="font-size: 2rem !important;">
+                          <p>Units:</p>
+                        </span>
+                      </div>
+                      <div class="col text-start">
+                        <span class="fiveInchScreenMedium text-start receipt-text no-cursor noselect"
+                          style="font-size: 2rem !important;">
+                          {{ config?.unitName }}
+                        </span>
+                      </div>
+                    </div>
+                    <div *ngIf="this.authService.user.accessNumber != '999999'">
+                      <!-- Volume Dispensed -->
+                      <div class="row justify-content-center">
+                        <div class="col-8">
+                          <span class="fiveInchScreenMedium receipt-text no-cursor noselect"
+                            style="font-size: 2rem !important;">
+                            <p>Volume Dispensed:</p>
+                          </span>
+                        </div>
+                        <div class="col text-start">
+                          <span *ngIf="!loading" class="fiveInchScreenMedium text-start receipt-text no-cursor noselect"
+                            style="font-size: 2rem !important;">
+                            {{ orderVolume | number: "0.0-0" }}
+                          </span>
+                          <kendo-loader *ngIf="loading" type="converging-spinner" themeColor="tertiary"></kendo-loader>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Requested Volume -->
+                    <div class="row justify-content-center">
+                      <div class="col-8">
+                        <span class="fiveInchScreenMedium receipt-text no-cursor noselect"
+                          style="font-size: 2rem !important;">
+                          <p>Requested Volume:</p>
+                        </span>
+                      </div>
+                      <div class="col text-start">
+                        <span *ngIf="!loading" class="fiveInchScreenMedium text-start receipt-text no-cursor noselect"
+                          style="font-size: 2rem !important;">
+                          {{ requestedVolume | number: "0.0-0" }}
+                        </span>
+                        <kendo-loader *ngIf="loading" type="converging-spinner" themeColor="tertiary"></kendo-loader>
+                      </div>
+                    </div>
+                    <!-- New Account Volume -->
+                    <div class="row justify-content-center" *ngIf="debitAccount">
+                      <div class="col-8">
+                        <span class="fiveInchScreenMedium receipt-text no-cursor noselect"
+                          style="font-size: 2rem !important;">
+                          <p>New Account Volume:</p>
+                        </span>
+                      </div>
+                      <div class="col text-start">
+                        <span *ngIf="!loading" class="fiveInchScreenMedium text-start receipt-text no-cursor noselect"
+                          style="font-size: 2rem !important;">
+                          {{ newBalance | number: "0.0-0" }}
+                        </span>
+                        <kendo-loader *ngIf="loading" type="converging-spinner" themeColor="tertiary"></kendo-loader>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Thank You -->
+                <!--
+              <div class="row justify-content-center" [style.margin-top]="debitAccount ? '5px' : '30px'">
+                <div class="col text-center">
+                  <span class="fiveInchScreenBold portapayGreen">THANK YOU</span>
+                </div>
+              </div> -->
+                <!-- Logout, Submit -->
+                <div class="row nav-buttons" style="padding-top: 0rem !important;">
+                  <!-- Logout -->
+                  <div class="text-center">
+                    <button disabled
+                      class="fiveInchScreenFooterButtons text-white logoutButton no-cursor noselect" rounded="large"
+                      size="large" [disabled]="loading" style="font-size: 2.5rem;">
+                      Press Stop to Exit
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 10" Screen -->
+      <div *ngIf="config?.tenInchScreenUsed">
+        <div *ngIf="config?.keypadUsed">
+          <div *ngIf="config?.printerUsed">
+            <div class="container-fluid">
+              <!-- Header -->
+              <div class="row justify-content-center">
+                <div class="col text-center portalogicBlue">
+                  <span class="tenInchScreenBold">PRINT RECEIPT?</span>
+                </div>
+              </div>
+              <!-- Yes Button -->
+              <div class="row justify-content-center" style="margin-top: 200px;">
+                <!-- Start -->
+                <div class="col-4 text-center">
+                  <img src="assets/Start_button.png" class="tenInchScreenKeypadButtonLarge" />
+                </div>
+                <!-- Yes -->
+                <div class="col-2 text-center">
+                  <span class="tenInchScreenRegular"> Yes</span>
+                </div>
+              </div>
+              <!-- No Button -->
+              <div class="row justify-content-center" style="margin-top: 30px;">
+                <div class="col-4 text-center">
+                  <img src="assets/Stop_button.png" class="tenInchScreenKeypadButtonLarge" />
+                </div>
+                <!-- No -->
+                <div class="col-2 text-center">
+                  <span class="tenInchScreenRegular"> No</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

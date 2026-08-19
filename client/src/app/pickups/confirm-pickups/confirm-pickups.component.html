@@ -1,0 +1,144 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Header -->
+      <div class="row justify-content-center">
+        <div class="col text-center portalogicBlue">
+          <span class="fiveInchScreenBold">CONFIRM PICKUPS</span>
+        </div>
+      </div>
+      <div *ngFor="let manifestPickup of manifestPickups; let idx = index;" class="mb-3">
+        <div class="row justify-content-center">
+          <div class="col">
+            <div class="row justify-content-center">
+              <!-- Address, City, State -->
+              <div class="col-6 text-center">
+                <h4>{{ manifestPickup.Address }}, {{ manifestPickup.City }}, {{
+                  manifestPickup.State }}
+                </h4>
+              </div>
+              <!-- Volume -->
+              <div class="col-3 text-end">
+                <h4>{{ manifestPickup.Volume | kendoNumber: 'n0' }} {{ config?.unitName }}</h4>
+              </div>
+              <!-- Button Actions -->
+              <div class="col-3 text-center">
+                <button kendoButton (click)="editPickup(manifestPickup, idx)" class="buttonsTenInchScreen">
+                  <fa-icon [icon]="faEdit" class="me-2"></fa-icon>
+                  Edit
+                </button>
+                <button kendoButton (click)="deletePickup(manifestPickup)" class="ms-3 buttonsTenInchScreen">
+                  <fa-icon [icon]="faTrash" class="me-2"></fa-icon>
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Total of pickups -->
+      <div class="row justify-content-center">
+        <div class="col-6 text-end">
+          <h4>Total:</h4>
+        </div>
+        <div class="col-3 text-end">
+          <h4>{{ manifestPickupsTotal | kendoNumber:'n0' }} {{ config?.unitName }}</h4>
+        </div>
+        <div class="col-3">
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="fixed-bottom">
+      <div class="container-fluid">
+        <div class="row justify-content-center mb-3">
+          <!-- press start to add -->
+          <div class="col text-center">
+            <span class="fiveInchScreenSmall">press </span>
+            <img src="assets/Start_button.png" class="fiveInchScreenKeypadButton" />
+            <span class="fiveInchScreenSmall"> to
+              add</span>
+          </div>
+          <!-- press enter to confirm -->
+          <div class="col text-center">
+            <span class="fiveInchScreenSmall">press </span>
+            <img src="assets/Enter_button.png" class="fiveInchScreenKeypadButton" />
+            <span class="fiveInchScreenSmall"> to
+              confirm</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Header -->
+      <div class="row justify-content-center">
+        <div class="col text-center portalogicBlue">
+          <span class="tenInchScreenBold">CONFIRM PICKUPS</span>
+        </div>
+      </div>
+      <div *ngFor="let manifestPickup of manifestPickups; let idx = index; let even = even; let odd = odd" class="mb-3">
+        <div class="row justify-content-center">
+          <div class="col">
+            <div class="row justify-content-center">
+              <!-- Address, City, State -->
+              <div class="col-6 text-center text-truncate" [class.oddRow]="odd">
+                <h4>{{ manifestPickup.WasteGeneratorName }}</h4>
+              </div>
+              <!-- Volume -->
+              <div class="col-3 text-end text-truncate" [class.oddRow]="odd">
+                <h4>{{ manifestPickup.Volume | kendoNumber: 'n0' }} {{ config?.unitName }}</h4>
+              </div>
+              <!-- Button Actions -->
+              <div class="col-3 text-center">
+                <button kendoButton (click)="editPickup(manifestPickup, idx)" class="buttonsTenInchScreen">
+                  <fa-icon [icon]="faEdit" class="me-2"></fa-icon>
+                  Edit
+                </button>
+                <button kendoButton (click)="deletePickup(manifestPickup)" class="ms-3 buttonsTenInchScreen">
+                  <fa-icon [icon]="faTrash" class="me-2"></fa-icon>
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Total of pickups -->
+      <div class="row justify-content-center">
+        <div class="col-6 text-end">
+          <h4>Total:</h4>
+        </div>
+        <div class="col-3 text-end">
+          <h4>{{ manifestPickupsTotal | kendoNumber:'n0' }} {{ config?.unitName }}</h4>
+        </div>
+        <div class="col-3">
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="fixed-bottom">
+      <div class="container-fluid">
+        <div class="row justify-content-center mb-3">
+          <!-- press start to add -->
+          <div class="col text-center">
+            <span class="tenInchScreenSmaller">press </span>
+            <img src="assets/Start_button.png" class="tenInchScreenKeypadButtonSmall" />
+            <span class="tenInchScreenSmaller"> to
+              add</span>
+          </div>
+          <!-- press enter to confirm -->
+          <div class="col text-center">
+            <span class="tenInchScreenSmaller">press </span>
+            <img src="assets/Enter_button.png" class="tenInchScreenKeypadButtonSmall" />
+            <span class="tenInchScreenSmaller"> to
+              confirm</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</main>

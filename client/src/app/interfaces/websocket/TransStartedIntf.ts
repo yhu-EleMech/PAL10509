@@ -1,0 +1,15 @@
+export interface TransStartedIntf {
+  "product_type": number,
+  "product_type_sub_type": number,
+  "requested_volume": number,
+  "manifest_number": string,
+  "spare1": number,
+  "spare2": number,
+  "spare3": number,
+  "spare4": number,
+  "spare5": number,
+  "spare9": number,
+  "spare12": string,
+  "spare13": string,
+  "spare14": string,
+}

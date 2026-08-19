@@ -1,0 +1,77 @@
+<main>
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div *ngIf="config?.keypadUsed">
+      <div class="container-fluid">
+        <!-- Header -->
+        <div class="row justify-content-center">
+          <div class="col text-center portalogicBlue">
+            <span class="tenInchScreenBold">SELECT WASTE
+              GENERATOR</span>
+          </div>
+        </div>
+        <!-- input -->
+        <div class="row justify-content-center" style="margin-top: 20px;">
+          <!-- Waste Generator -->
+          <div class="col text-center">
+            <kendo-autocomplete #wasteGenChild [data]="wasteGens" placeholder="Start typing..." suggest="true"
+              valueField="wgname" [value]="pickupValue" class="addWgPickupTenInchScreen" [clearButton]="false"
+              [listHeight]="550" [loading]="wasteGensLoading">
+              <!-- Data -->
+              <ng-template kendoAutoCompleteItemTemplate let-dataItem style="height: 800px;">
+                <span class="tenInchScreenSmall" style="border-bottom-style: solid;">
+                  {{ dataItem.wgname }}: {{ dataItem.Address }}, {{ dataItem.City }} {{ dataItem.Zip }}
+                </span>
+              </ng-template>
+              <!-- No data -->
+              <ng-template kendoAutoCompleteNoDataTemplate>
+                <span class="tenInchScreenSmall">
+                  <fa-icon [icon]="faExclamationTriangle"></fa-icon>
+                  No data
+                </span>
+              </ng-template>
+            </kendo-autocomplete>
+          </div>
+        </div>
+        <!-- Keyboard -->
+        <div class="row justify-content-center" style="margin-top: 20px;">
+          <!-- Keyboard -->
+          <div class="col text-center">
+            <div class="simple-keyboard"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <footer class="fixed-bottom" style="z-index: 1;">
+        <!-- press arrows to select -->
+        <div class="row justify-content-center" style="margin-top: 30px;">
+          <div class="col text-center">
+            <span class="tenInchScreenSmall">
+              use
+              <fa-icon [icon]="faArrowDown"></fa-icon>
+              and
+              <fa-icon [icon]="faArrowUp"></fa-icon>
+              to select
+            </span>
+          </div>
+        </div>
+        <!-- presss STOP to logout -->
+        <div class="row justify-content-center mb-3">
+          <div class="col text-center">
+            <span class="fiveInchScreenRegular">press </span>
+            <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButtonLarge" />
+            <span class="fiveInchScreenRegular"> to
+              logout</span>
+          </div>
+          <!-- press Enter to submit -->
+          <div class="col text-center">
+            <span class="fiveInchScreenRegular">press
+            </span>
+            <img src="assets/Enter_button.png" class="fiveInchScreenKeypadButtonLarge" />
+            <span class="fiveInchScreenRegular"> to submit
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</main>

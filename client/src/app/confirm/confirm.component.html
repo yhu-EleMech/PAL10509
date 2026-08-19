@@ -1,0 +1,458 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+    <!-- Confirm Volume -->
+    <div *ngIf="confirmVolumeUsed">
+      <div class="container-fluid">
+        <!-- Header -->
+        <div class="row justify-content-center">
+          <div class="col text-center portalogicBlue">
+            <span class="fiveInchScreenBold">CONFIRMATION</span>
+          </div>
+        </div>
+        <!-- Requested Volume -->
+        <div class="row justify-content-center" style="margin-top: 45px;">
+          <!-- Volume -->
+          <div class="col text-center">
+            <span class="fiveInchScreenRegular">Volume:
+              {{ user?.requestedVolume | number }} {{ config?.unitName }}</span>
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <footer class="fixed-bottom">
+        <div class="container-fluid">
+          <div class="row justify-content-center mb-3">
+            <div class="col text-center">
+              <span class="fiveInchScreenRegular">press
+              </span>
+              <img src="assets/Start_button.png" class="fiveInchScreenKeypadButtonLarge" />
+              <span class="fiveInchScreenRegular"> to
+                confirm</span>
+            </div>
+          </div>
+          <div class="row justify-content-center mb-3">
+            <div class="col text-center">
+              <span class="fiveInchScreenRegular">press
+              </span>
+              <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButtonLarge" />
+              <span class="fiveInchScreenRegular"> to
+                logout</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!-- Confirm Spares 1-5 -->
+    <div *ngIf="confirmSparesUsed">
+      <div class="container-fluid">
+        <!-- Header -->
+        <div class="row justify-content-center">
+          <div class="col text-center portalogicBlue">
+            <span class="fiveInchScreenBold">CONFIRMATION</span>
+          </div>
+        </div>
+        <!-- Table -->
+        <div class="row justify-content-center" style="margin-top: 20px;">
+          <div class="col">
+            <table class="table table-striped table-sm fiveInchScreenSmaller">
+              <tbody>
+                <!-- spare1 -->
+                <tr>
+                  <!-- Name -->
+                  <td>
+                    {{ configFile.spare1Name }}
+                  </td>
+                  <!-- Value -->
+                  <td class="text-center">
+                    {{ user?.spare1 }}
+                  </td>
+                  <!-- Edit -->
+                  <td class="text-center" *ngIf="user?.spare1 > 0">
+                    <button kendoButton (click)="editSpare1();" class="fiveInchScreenSmaller" themeColor="info">
+                      <fa-icon [icon]="faEdit" class="me-2"></fa-icon>
+                      EDIT
+                    </button>
+                  </td>
+                  <!-- Delete -->
+                  <td class="text-center" *ngIf="user?.spare1 > 0">
+                    <button kendoButton (click)="deleteSpare1();" class="fiveInchScreenSmaller" themeColor="warning">
+                      <fa-icon [icon]="faTrash" class="me-2"></fa-icon>
+                      DELETE
+                    </button>
+                  </td>
+                  <!-- Add -->
+                  <td class="text-center" colspan="2" *ngIf="user?.spare1 == 0">
+                    <button kendoButton (click)="addSpare1();" class="fiveInchScreenSmaller" themeColor="success">
+                      <fa-icon [icon]="faPlus" class="me-2"></fa-icon>
+                      ADD
+                    </button>
+                  </td>
+                </tr>
+                <!-- spare2 -->
+                <tr>
+                  <!-- Name -->
+                  <td>
+                    {{ configFile.spare2Name }}
+                  </td>
+                  <!-- Value -->
+                  <td class="text-center">
+                    {{ user?.spare2 }}
+                  </td>
+                  <!-- Edit -->
+                  <td class="text-center" *ngIf="user?.spare2 > 0">
+                    <button kendoButton (click)="editSpare2();" class="fiveInchScreenSmaller" themeColor="info">
+                      <fa-icon [icon]="faEdit" class="me-2"></fa-icon>
+                      EDIT
+                    </button>
+                  </td>
+                  <!-- Delete -->
+                  <td class="text-center" *ngIf="user?.spare2 > 0">
+                    <button kendoButton (click)="deleteSpare2();" class="fiveInchScreenSmaller" themeColor="warning">
+                      <fa-icon [icon]="faTrash" class="me-2"></fa-icon>
+                      DELETE
+                    </button>
+                  </td>
+                  <!-- Add -->
+                  <td class="text-center" colspan="2" *ngIf="user?.spare2 == 0">
+                    <button kendoButton (click)="addSpare2();" class="fiveInchScreenSmaller" themeColor="success">
+                      <fa-icon [icon]="faPlus" class="me-2"></fa-icon>
+                      ADD
+                    </button>
+                  </td>
+                </tr>
+                <!-- spare3 -->
+                <tr>
+                  <!-- Name -->
+                  <td>
+                    {{ configFile.spare3Name }}
+                  </td>
+                  <!-- Value -->
+                  <td class="text-center">
+                    {{ user?.spare3 }}
+                  </td>
+                  <!-- Edit -->
+                  <td class="text-center" *ngIf="user?.spare3 > 0">
+                    <button kendoButton (click)="editSpare3();" class="fiveInchScreenSmaller" themeColor="info">
+                      <fa-icon [icon]="faEdit" class="me-2"></fa-icon>
+                      EDIT
+                    </button>
+                  </td>
+                  <!-- Delete -->
+                  <td class="text-center" *ngIf="user?.spare3 > 0">
+                    <button kendoButton (click)="deleteSpare3();" class="fiveInchScreenSmaller" themeColor="warning">
+                      <fa-icon [icon]="faTrash" class="me-2"></fa-icon>
+                      DELETE
+                    </button>
+                  </td>
+                  <!-- Add -->
+                  <td class="text-center" colspan="2" *ngIf="user?.spare3 == 0">
+                    <button kendoButton (click)="addSpare3();" class="fiveInchScreenSmaller" themeColor="success">
+                      <fa-icon [icon]="faPlus" class="me-2"></fa-icon>
+                      ADD
+                    </button>
+                  </td>
+                </tr>
+                <!-- spare4 -->
+                <tr>
+                  <!-- Name -->
+                  <td>
+                    {{ configFile.spare4Name }}
+                  </td>
+                  <!-- Value -->
+                  <td class="text-center">
+                    {{ user?.spare4 }}
+                  </td>
+                  <!-- Edit -->
+                  <td class="text-center" *ngIf="user?.spare4 > 0">
+                    <button kendoButton (click)="editSpare4();" class="fiveInchScreenSmaller" themeColor="info">
+                      <fa-icon [icon]="faEdit" class="me-2"></fa-icon>
+                      EDIT
+                    </button>
+                  </td>
+                  <!-- Delete -->
+                  <td class="text-center" *ngIf="user?.spare4 > 0">
+                    <button kendoButton (click)="deleteSpare4();" class="fiveInchScreenSmaller" themeColor="warning">
+                      <fa-icon [icon]="faTrash" class="me-2"></fa-icon>
+                      DELETE
+                    </button>
+                  </td>
+                  <!-- Add -->
+                  <td class="text-center" colspan="2" *ngIf="user?.spare4 == 0">
+                    <button kendoButton (click)="addSpare4();" class="fiveInchScreenSmaller" themeColor="success">
+                      <fa-icon [icon]="faPlus" class="me-2"></fa-icon>
+                      ADD
+                    </button>
+                  </td>
+                </tr>
+                <!-- spare5 -->
+                <tr>
+                  <!-- Name -->
+                  <td>
+                    {{ configFile.spare5Name }}
+                  </td>
+                  <!-- Value -->
+                  <td class="text-center">
+                    {{ user?.spare5 }}
+                  </td>
+                  <!-- Edit -->
+                  <td class="text-center" *ngIf="user?.spare5 > 0">
+                    <button kendoButton (click)="editSpare5();" class="fiveInchScreenSmaller" themeColor="info">
+                      <fa-icon [icon]="faEdit" class="me-2"></fa-icon>
+                      EDIT
+                    </button>
+                  </td>
+                  <!-- Delete -->
+                  <td class="text-center" *ngIf="user?.spare5 > 0">
+                    <button kendoButton (click)="deleteSpare5();" class="fiveInchScreenSmaller" themeColor="warning">
+                      <fa-icon [icon]="faTrash" class="me-2"></fa-icon>
+                      DELETE
+                    </button>
+                  </td>
+                  <!-- Add -->
+                  <td class="text-center" colspan="2" *ngIf="user?.spare5 == 0">
+                    <button kendoButton (click)="addSpare5();" class="fiveInchScreenSmaller" themeColor="success">
+                      <fa-icon [icon]="faPlus" class="me-2"></fa-icon>
+                      ADD
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <footer class="fixed-bottom">
+        <div class="container-fluid">
+          <div class="row justify-content-center mb-3">
+            <div class="col text-center">
+              <span class="fiveInchScreenSmall">press
+              </span>
+              <img src="assets/Start_button.png" class="fiveInchScreenKeypadButton" />
+              <span class="fiveInchScreenSmall"> to
+                confirm</span>
+            </div>
+            <div class="col text-center">
+              <span class="fiveInchScreenSmall">press
+              </span>
+              <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButton" />
+              <span class="fiveInchScreenSmall"> to
+                logout</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Header -->
+      <div class="row justify-content-center">
+        <div class="col text-center portalogicBlue">
+          <span class="tenInchScreenBold" *ngIf="!spanishSelected">
+            CONFIRMATION
+          </span>
+          <span class="tenInchScreenBold" *ngIf="spanishSelected">
+            CONFIRMACIÓN
+          </span>
+        </div>
+      </div>
+      <!-- Input -->
+      <div class="row justify-content-center" style="margin-top: 10px;">
+        <div class="col">
+          <table class="table table-striped tenInchScreenSmallest">
+            <tbody>
+              <!-- Company ID -->
+              <tr>
+                <td>
+                  <div *ngIf="!spanishSelected">
+                    Company ID:
+                  </div>
+                  <div *ngIf="spanishSelected">
+                    ID de la Empresa:
+                  </div>
+                </td>
+                <td class="text-center">
+                  {{ user?.accessNumber }}
+                </td>
+                <td class="text-center">
+                  {{ user?.truckSpare1 }}
+                </td>
+              </tr>
+              <!-- Driver/Truck Number -->
+              <tr>
+                <td>
+                  <div *ngIf="!spanishSelected">
+                    Driver/Truck Number:
+                  </div>
+                  <div *ngIf="spanishSelected">
+                    Número del Conductor/Camión:
+                  </div>
+                </td>
+                <td class="text-center">
+                  {{ user?.spare12 }}
+                </td>
+                <td class="text-center">
+                  <button kendoButton (click)="editSpare12();" class="tenInchScreenSmaller">
+                    <fa-icon [icon]="faEdit" style="margin-right: 10px;"></fa-icon>
+                    <span *ngIf="!spanishSelected">
+                      Edit
+                    </span>
+                    <span *ngIf="spanishSelected">
+                      Editar
+                    </span>
+                  </button>
+                </td>
+              </tr>
+              <!-- Driver Name -->
+              <tr>
+                <td>
+                  <div *ngIf="!spanishSelected">
+                    Driver Name:
+                  </div>
+                  <div *ngIf="spanishSelected">
+                    Nombre del Conductor:
+                  </div>
+                </td>
+                <td class="text-center">
+                  {{ user?.spare13 }}
+                </td>
+                <td class="text-center">
+                  <button kendoButton (click)="editSpare13();" class="tenInchScreenSmaller">
+                    <fa-icon [icon]="faEdit" style="margin-right: 10px;"></fa-icon>
+                    <span *ngIf="!spanishSelected">
+                      Edit
+                    </span>
+                    <span *ngIf="spanishSelected">
+                      Editar
+                    </span>
+                  </button>
+                </td>
+              </tr>
+              <!-- Customer/Oil Company Name -->
+              <tr>
+                <td>
+                  <div *ngIf="!spanishSelected">
+                    Customer/Oil Company Name:
+                  </div>
+                  <div *ngIf="spanishSelected">
+                    Nombre del Cliente /de la Companía de Petróleo:
+                  </div>
+                </td>
+                <td class="text-center">
+                  {{ user?.spare14 }}
+                </td>
+                <td class="text-center">
+                  <button kendoButton (click)="editSpare14();" class="tenInchScreenSmaller">
+                    <fa-icon [icon]="faEdit" style="margin-right: 10px;"></fa-icon>
+                    <span *ngIf="!spanishSelected">
+                      Edit
+                    </span>
+                    <span *ngIf="spanishSelected">
+                      Editar
+                    </span>
+                  </button>
+                </td>
+              </tr>
+              <!-- Water Temperature -->
+              <tr>
+                <td>
+                  <div *ngIf="!spanishSelected">
+                    Water Temperature:
+                  </div>
+                  <div *ngIf="spanishSelected">
+                    Temperatura de Agua:
+                  </div>
+                </td>
+                <td class="text-center">
+                  <div *ngIf="!spanishSelected">
+                    {{ user?.productTypeID == 1 ? "Cold" : user?.productTypeID == 2 ? "120 °F" : user?.productTypeID ==
+                    3
+                    ?
+                    "140 °F" : "Error"}}
+                  </div>
+                  <div *ngIf="spanishSelected">
+                    {{ user?.productTypeID == 1 ? "Fría" : user?.productTypeID == 2 ? "120 °F" : user?.productTypeID ==
+                    3
+                    ?
+                    "140 °F" : "Error"}}
+                  </div>
+                </td>
+                <td class="text-center">
+                  <button kendoButton (click)="editProductType();" class="tenInchScreenSmaller">
+                    <fa-icon [icon]="faEdit" style="margin-right: 10px;"></fa-icon>
+                    <span *ngIf="!spanishSelected">
+                      Edit
+                    </span>
+                    <span *ngIf="spanishSelected">
+                      Editar
+                    </span>
+                  </button>
+                </td>
+              </tr>
+              <!-- Required Volume (Barrels) -->
+              <tr>
+                <td>
+                  <div *ngIf="!spanishSelected">
+                    Required Volume:
+                  </div>
+                  <div *ngIf="spanishSelected">
+                    Volumen Requerido:
+                  </div>
+                </td>
+                <td class="text-center">
+                  <div *ngIf="!spanishSelected">
+                    {{ user?.requestedVolume | number }} Barrels
+                  </div>
+                  <div *ngIf="spanishSelected">
+                    {{ user?.requestedVolume | number }} Barriles
+                  </div>
+                </td>
+                <td class="text-center">
+                  <button kendoButton (click)="editReqVol();" class="tenInchScreenSmaller">
+                    <fa-icon [icon]="faEdit" style="margin-right: 10px;"></fa-icon>
+                    <span *ngIf="!spanishSelected">
+                      Edit
+                    </span>
+                    <span *ngIf="spanishSelected">
+                      Editar
+                    </span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Logout, Back, Confirm -->
+      <div class="row fixed-bottom justify-content-center" style="margin-bottom: 30px;">
+        <!-- Logout -->
+        <div class="col-4 text-center">
+          <button kendoButton (click)="logout();" class="tenInchScreenSmall text-danger">
+            <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+            <span *ngIf="!spanishSelected">
+              Logout
+            </span>
+            <span *ngIf="spanishSelected">
+              Desconectar
+            </span>
+          </button>
+        </div>
+        <!-- Confirm -->
+        <div class="col-4 text-center">
+          <button kendoButton (click)="submit();" class="tenInchScreenSmall text-success">
+            <fa-icon [icon]="faCheck" style="margin-right: 10px;"></fa-icon>
+            <span *ngIf="!spanishSelected">
+              Confirm
+            </span>
+            <span *ngIf="spanishSelected">
+              Enviar
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

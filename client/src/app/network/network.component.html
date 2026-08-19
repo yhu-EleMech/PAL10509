@@ -1,0 +1,516 @@
+<main>
+  <div class="container">
+    <!-- Refresh/Home -->
+    <div class="row justify-content-center mb-3 mt-3">
+      <!-- Refresh -->
+      <div class="col-xxl-1 col-xl-2 col-lg-3 col-md-4 col-sm-5 col-6 text-center">
+        <button kendoButton (click)="refreshNetwork()" [disabled]="loading" rounded="large" size="large"
+          fillMode="outline">
+          <span class="spinner-border spinner-border-sm" style="margin-right: 10px;" *ngIf="loading"></span>
+          Refresh
+        </button>
+      </div>
+      <!-- Home -->
+      <div class="col-xxl-1 col-xl-2 col-lg-3 col-md-4 col-sm-5 col-6 text-center">
+        <button kendoButton routerLink="/home" [disabled]="loading" rounded="large" size="large" fillMode="outline">
+          <fa-icon [icon]="faHome" class="me-2"></fa-icon>
+          Home
+        </button>
+      </div>
+    </div>
+    <!-- Tabstrip -->
+    <div class="row justify-content-center">
+      <div class="col">
+        <kendo-tabstrip>
+          <!-- Bridge -->
+          <kendo-tabstrip-tab title="Bridge" [selected]="bridgeSelected">
+            <ng-template kendoTabContent>
+              <form [formGroup]="BridgeForm" (ngSubmit)="onSubmitBridge(BridgeForm)">
+                <div class="container">
+                  <!-- Enabled -->
+                  <div class="row justify-content-center mt-2">
+                    <div class="col">
+                      <h6>Enabled</h6>
+                      <kendo-switch formControlName="enabled" [onLabel]="'Yes'" [offLabel]="'No'"
+                        (valueChange)="bridgeEnabledChange($event)"></kendo-switch>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col">
+                      <!-- MAC Address LAN 1 -->
+                      <div class="row justify-content-center mt-2" *ngIf="bridgeEnabled">
+                        <div class="col">
+                          <h6>MAC Address LAN 1</h6>
+                          <kendo-maskedtextbox #bridgeMac1Child formControlName="mac1" [mask]="macAddressMask"
+                            includeLiterals="true" (focus)="bridgeMac1Focus()">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- MAC Address LAN 2 -->
+                      <div class="row justify-content-center mt-2" *ngIf="bridgeEnabled">
+                        <div class="col">
+                          <h6>MAC Address LAN 2</h6>
+                          <kendo-maskedtextbox #bridgeMac2Child formControlName="mac2" [mask]="macAddressMask"
+                            includeLiterals="true" (focus)="bridgeMac2Focus()">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- Nameserver -->
+                      <div class="row justify-content-center mt-2" *ngIf="bridgeEnabled">
+                        <div class="col">
+                          <h6>Nameserver</h6>
+                          <kendo-maskedtextbox #bridgeNameserver1Child (focus)="bridgeNameserver1Focus()"
+                            formControlName="nameserver1">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- Backup Nameserver -->
+                      <div class="row justify-content-center mt-2" *ngIf="bridgeEnabled">
+                        <div class="col">
+                          <h6>Backup Nameserver</h6>
+                          <kendo-maskedtextbox #bridgeNameserver2Child (focus)="bridgeNameserver2Focus()"
+                            formControlName="nameserver2">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <!-- Gateway -->
+                      <div class="row justify-content-center mt-2" *ngIf="bridgeEnabled">
+                        <div class="col">
+                          <h6>Gateway</h6>
+                          <kendo-maskedtextbox #bridgeGatewayChild (focus)="bridgeGatewayFocus()"
+                            formControlName="gateway">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- IP Address -->
+                      <div class="row justify-content-center mt-2" *ngIf="bridgeEnabled">
+                        <div class="col">
+                          <h6>IP Address</h6>
+                          <kendo-maskedtextbox #bridgeIpAddressChild (focus)="bridgeIpAddressFocus()"
+                            formControlName="ipAddress">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- IP Address Subnet -->
+                      <div class="row justify-content-center mt-2" *ngIf="bridgeEnabled">
+                        <div class="col">
+                          <h6>IP Address Subnet</h6>
+                          <kendo-dropdownlist [defaultItem]="{cidr: null, subnetMask: 'Select a subnet...'}"
+                            [data]="subnetMaskCidr" textField="subnetMask" valueField="cidr" [valuePrimitive]="true"
+                            [formControl]="BridgeForm.get('cidr')" (valueChange)="gatewayCidrChange($event)">
+                          </kendo-dropdownlist>
+                        </div>
+                      </div>
+                      <!-- Submit -->
+                      <div class="row justify-content-center mt-4">
+                        <div class="col">
+                          <button kendoButton [disabled]="!BridgeForm.valid || loadingBridge" [primary]="true"
+                            type="submit" rounded="large" size="large" fillMode="outline">
+                            <span class="spinner-border spinner-border-sm" style="margin-right: 10px;"
+                              *ngIf="loadingBridge"></span>
+                            <span>Submit</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </ng-template>
+          </kendo-tabstrip-tab>
+          <!-- General -->
+          <kendo-tabstrip-tab title="General" [selected]="generalSelected">
+            <ng-template kendoTabContent>
+              <form [formGroup]="GeneralForm" (ngSubmit)="onSubmitGeneral(GeneralForm)">
+                <!-- Controller IP Address -->
+                <div class="row justify-content-center mt-2">
+                  <div class="col">
+                    <h6>Controller IP Address</h6>
+                    <kendo-maskedtextbox #controllerIPaddressChild (focus)="controllerIPaddressFocus()"
+                      formControlName="controllerIPaddress" style="width: 200px;">
+                    </kendo-maskedtextbox>
+                  </div>
+                </div>
+                <!-- Reader IP Address -->
+                <div class="row justify-content-center mt-2">
+                  <div class="col">
+                    <h6>Reader IP Address</h6>
+                    <kendo-maskedtextbox #readerIPaddressChild (focus)="readerIPaddressFocus()"
+                      formControlName="readerIPaddress" style="width: 200px;">
+                    </kendo-maskedtextbox>
+                  </div>
+                </div>
+                <!-- Time Server Address -->
+                <div class="row justify-content-center mt-2">
+                  <div class="col">
+                    <h6>Time Server Address</h6>
+                    <kendo-maskedtextbox #ntpServerChild (focus)="ntpServerFocus()" formControlName="ntpServer"
+                      style="width: 200px;">
+                    </kendo-maskedtextbox>
+                  </div>
+                </div>
+                <!-- Submit -->
+                <div class="row mt-4 justify-content-center mt-2">
+                  <div class="col">
+                    <button kendoButton [disabled]="!GeneralForm.valid || loadingGeneral" [primary]="true" type="submit"
+                      rounded="large" size="large" fillMode="outline">
+                      <span class="spinner-border spinner-border-sm" style="margin-right: 10px;"
+                        *ngIf="loadingGeneral"></span>
+                      <span>Submit</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </ng-template>
+          </kendo-tabstrip-tab>
+          <!-- Ethernet 1 -->
+          <kendo-tabstrip-tab title="Ethernet 1" [selected]="eth0Selected">
+            <ng-template kendoTabContent>
+              <form [formGroup]="Eth0Form" (ngSubmit)="onSubmitEth0(Eth0Form)">
+                <div class="container">
+                  <!-- Enabled -->
+                  <div class="row justify-content-center mt-2">
+                    <div class="col">
+                      <h6>Enabled</h6>
+                      <kendo-switch formControlName="enabled" [onLabel]="'Yes'" [offLabel]="'No'"
+                        (valueChange)="eth0EnabledChange($event)"></kendo-switch>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col">
+                      <!-- MAC Address -->
+                      <div class="row justify-content-center mt-2" *ngIf="eth0Enabled">
+                        <div class="col">
+                          <h6>MAC Address</h6>
+                          <kendo-maskedtextbox #eth0MacChild formControlName="mac" [mask]="macAddressMask"
+                            includeLiterals="true" (focus)="eth0MacFocus()">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- Gateway -->
+                      <div class="row justify-content-center mt-2" *ngIf="eth0Enabled">
+                        <div class="col">
+                          <h6>Gateway</h6>
+                          <kendo-maskedtextbox #eth0GatewayChild (focus)="eth0GatewayFocus()" formControlName="gateway">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- Nameserver -->
+                      <div class="row justify-content-center mt-2" *ngIf="eth0Enabled">
+                        <div class="col">
+                          <h6>Nameserver</h6>
+                          <kendo-maskedtextbox #eth0Nameserver1Child (focus)="eth0Nameserver1Focus()"
+                            formControlName="nameserver1">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- Backup Nameserver -->
+                      <div class="row justify-content-center mt-2" *ngIf="eth0Enabled">
+                        <div class="col">
+                          <h6>Backup Nameserver</h6>
+                          <kendo-maskedtextbox #eth0Nameserver2Child (focus)="eth0Nameserver2Focus()"
+                            formControlName="nameserver2">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <!-- IP Address -->
+                      <div class="row justify-content-center mt-2" *ngIf="eth0Enabled">
+                        <div class="col">
+                          <h6>IP Address</h6>
+                          <kendo-maskedtextbox #eth0IpAddressChild (focus)="eth0IpAddressFocus()"
+                            formControlName="ipAddress">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- IP Address Subnet -->
+                      <div class="row justify-content-center mt-2" *ngIf="eth0Enabled">
+                        <div class="col">
+                          <h6>IP Address Subnet</h6>
+                          <kendo-dropdownlist [defaultItem]="{cidr: null, subnetMask: 'Select a subnet...'}"
+                            [data]="subnetMaskCidr" textField="subnetMask" valueField="cidr" [valuePrimitive]="true"
+                            [formControl]="Eth0Form.get('cidr')" (valueChange)="eth0CidrChange($event)">
+                          </kendo-dropdownlist>
+                        </div>
+                      </div>
+                      <!-- Submit -->
+                      <div class="row justify-content-center mt-4">
+                        <div class="col">
+                          <button kendoButton [disabled]="!Eth0Form.valid || loadingEth0" [primary]="true" type="submit"
+                            rounded="large" size="large" fillMode="outline">
+                            <span class="spinner-border spinner-border-sm" style="margin-right: 10px;"
+                              *ngIf="loadingEth0"></span>
+                            <span>Submit</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </ng-template>
+          </kendo-tabstrip-tab>
+          <!-- Ethernet 2 -->
+          <kendo-tabstrip-tab title="Ethernet 2" [selected]="eth1Selected">
+            <ng-template kendoTabContent>
+              <form [formGroup]="Eth1Form" (ngSubmit)="onSubmitEth1(Eth1Form)">
+                <div class="container">
+                  <!-- Enabled -->
+                  <div class="row justify-content-center mt-2">
+                    <div class="col">
+                      <h6>Enabled</h6>
+                      <kendo-switch formControlName="enabled" [onLabel]="'Yes'" [offLabel]="'No'"
+                        (valueChange)="eth1EnabledChange($event)"></kendo-switch>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col">
+                      <!-- MAC Address -->
+                      <div class="row justify-content-center mt-2" *ngIf="eth1Enabled">
+                        <div class="col">
+                          <h6>MAC Address</h6>
+                          <kendo-maskedtextbox #eth1MacChild formControlName="mac" [mask]="macAddressMask"
+                            includeLiterals="true" (focus)="eth1MacFocus()">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- Gateway -->
+                      <div class="row justify-content-center mt-2" *ngIf="eth1Enabled">
+                        <div class="col">
+                          <h6>Gateway</h6>
+                          <kendo-maskedtextbox #eth1GatewayChild (focus)="eth1GatewayFocus()" formControlName="gateway">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- Nameserver -->
+                      <div class="row justify-content-center mt-2" *ngIf="eth1Enabled">
+                        <div class="col">
+                          <h6>Nameserver</h6>
+                          <kendo-maskedtextbox #eth1Nameserver1Child (focus)="eth1Nameserver1Focus()"
+                            formControlName="nameserver1">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- Backup Nameserver -->
+                      <div class="row justify-content-center mt-2" *ngIf="eth1Enabled">
+                        <div class="col">
+                          <h6>Backup Nameserver</h6>
+                          <kendo-maskedtextbox #eth1Nameserver2Child (focus)="eth1Nameserver2Focus()"
+                            formControlName="nameserver2">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <!-- IP Address -->
+                      <div class="row justify-content-center mt-2" *ngIf="eth1Enabled">
+                        <div class="col">
+                          <h6>IP Address</h6>
+                          <kendo-maskedtextbox #eth1IpAddressChild (focus)="eth1IpAddressFocus()"
+                            formControlName="ipAddress">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- IP Address Subnet -->
+                      <div class="row justify-content-center mt-2" *ngIf="eth1Enabled">
+                        <div class="col">
+                          <h6>IP Address Subnet</h6>
+                          <kendo-dropdownlist [defaultItem]="{cidr: null, subnetMask: 'Select a subnet...'}"
+                            [data]="subnetMaskCidr" textField="subnetMask" valueField="cidr" [valuePrimitive]="true"
+                            [formControl]="Eth1Form.get('cidr')" (valueChange)="eth1CidrChange($event)">
+                          </kendo-dropdownlist>
+                        </div>
+                      </div>
+                      <!-- Submit -->
+                      <div class="row justify-content-center mt-4">
+                        <div class="col">
+                          <button kendoButton [disabled]="!Eth1Form.valid || loadingEth1" [primary]="true" type="submit"
+                            rounded="large" size="large" fillMode="outline">
+                            <span class="spinner-border spinner-border-sm" style="margin-right: 10px;"
+                              *ngIf="loadingEth1"></span>
+                            <span>Submit</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </ng-template>
+          </kendo-tabstrip-tab>
+          <!-- Wi-Fi -->
+          <kendo-tabstrip-tab title="Wi-Fi" [selected]="wifiSelected">
+            <ng-template kendoTabContent>
+              <form [formGroup]="WiFiForm" (ngSubmit)="onSubmitWiFi(WiFiForm)">
+                <div class="container">
+                  <!-- Enabled -->
+                  <div class="row justify-content-center mt-2">
+                    <div class="col">
+                      <h6>Enabled</h6>
+                      <kendo-switch formControlName="enabled" [onLabel]="'Yes'" [offLabel]="'No'"
+                        (valueChange)="wifiEnabledChange($event)"></kendo-switch>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col">
+                      <!-- Gateway -->
+                      <div class="row justify-content-center mt-2" *ngIf="wifiEnabled">
+                        <div class="col">
+                          <h6>Gateway</h6>
+                          <kendo-maskedtextbox #wifiGatewayChild (focus)="wifiGatewayFocus()" formControlName="gateway">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- Nameserver -->
+                      <div class="row justify-content-center mt-2" *ngIf="wifiEnabled">
+                        <div class="col">
+                          <h6>Nameserver</h6>
+                          <kendo-maskedtextbox #wifiNameserver1Child (focus)="wifiNameserver1Focus()"
+                            formControlName="nameserver1">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- Backup Nameserver -->
+                      <div class="row justify-content-center mt-2" *ngIf="wifiEnabled">
+                        <div class="col">
+                          <h6>Backup Nameserver</h6>
+                          <kendo-maskedtextbox #wifiNameserver2Child (focus)="wifiNameserver2Focus()"
+                            formControlName="nameserver2">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- SSID -->
+                      <div class="row justify-content-center mt-2" *ngIf="wifiEnabled">
+                        <div class="col">
+                          <h6>SSID</h6>
+                          <kendo-maskedtextbox #wifiSSIDChild (focus)="wifiSSIDFocus()" formControlName="ssid">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <!-- SSID Password -->
+                      <div class="row justify-content-center mt-2" *ngIf="wifiEnabled">
+                        <div class="col">
+                          <h6>SSID Password</h6>
+                          <kendo-maskedtextbox #wifissidPasswordChild (focus)="wifissidPasswordFocus()"
+                            formControlName="ssidPassword">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- IP Address -->
+                      <div class="row justify-content-center mt-2" *ngIf="wifiEnabled">
+                        <div class="col">
+                          <h6>IP Address</h6>
+                          <kendo-maskedtextbox #wifiIpAddressChild (focus)="wifiIpAddressFocus()"
+                            formControlName="ipAddress">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <!-- IP Address Subnet -->
+                      <div class="row justify-content-center mt-2" *ngIf="wifiEnabled">
+                        <div class="col">
+                          <h6>IP Address Subnet</h6>
+                          <kendo-dropdownlist [defaultItem]="{cidr: null, subnetMask: 'Select a subnet...'}"
+                            [data]="subnetMaskCidr" textField="subnetMask" valueField="cidr" [valuePrimitive]="true"
+                            [formControl]="WiFiForm.get('cidr')" (valueChange)="wifiCidrChange($event)">
+                          </kendo-dropdownlist>
+                        </div>
+                      </div>
+                      <!-- Submit -->
+                      <div class="row justify-content-center mt-4">
+                        <div class="col">
+                          <button kendoButton [disabled]="!WiFiForm.valid || loadingWiFi" [primary]="true" type="submit"
+                            rounded="large" size="large" fillMode="outline">
+                            <span class="spinner-border spinner-border-sm" style="margin-right: 10px;"
+                              *ngIf="loadingWiFi"></span>
+                            <span>Submit</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </ng-template>
+          </kendo-tabstrip-tab>
+          <!-- Commands -->
+          <kendo-tabstrip-tab title="Commands" [selected]="commandSelected">
+            <ng-template kendoTabContent>
+              <div class="container">
+                <!-- Reboot -->
+                <div class="row justify-content-center mt-2">
+                  <div class="col">
+                    <button kendoButton [disabled]="loadingRbtStation" (click)="rebootStation()" rounded="large"
+                      size="large">
+                      <span class="spinner-border spinner-border-sm me-2" *ngIf="loadingRbtStation"></span>
+                      <span>
+                        <fa-icon [icon]="faArrowRotateLeft" class="me-2"></fa-icon>
+                        Reboot Station
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <!-- Shutdown -->
+                <div class="row justify-content-center mt-2">
+                  <div class="col">
+                    <button kendoButton [disabled]="loadingShutdownStation" (click)="shutdownStation()" rounded="large"
+                      size="large">
+                      <span class="spinner-border spinner-border-sm me-2" *ngIf="loadingShutdownStation"></span>
+                      <span>
+                        <fa-icon [icon]="faPowerOff" class="me-2"></fa-icon>
+                        Shutdown Station
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <!-- Get eBox Date/Time -->
+                <div class="row justify-content-center mt-2">
+                  <div class="col">
+                    <button kendoButton [disabled]="loadingGetDateTime" (click)="getDateTime()" rounded="large"
+                      size="large">
+                      <span class="spinner-border spinner-border-sm me-2" *ngIf="loadingGetDateTime"></span>
+                      <span>
+                        <fa-icon [icon]="faDownload" class="me-2"></fa-icon>
+                        Get eBox Date/Time
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <!-- Enable Bypass Mode -->
+                <div class="row justify-content-center mt-2">
+                  <div class="col">
+                    <button kendoButton [disabled]="loadingEnableBypassMode" (click)="enableBypassMode()"
+                      rounded="large" size="large" fillMode="outline">
+                      <span class="spinner-border spinner-border-sm me-2" *ngIf="loadingEnableBypassMode"></span>
+                      <span>
+                        <fa-icon [icon]="faCheck" class="me-2"></fa-icon>
+                        Enable Bypass Mode
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <!-- Disable Bypass Mode -->
+                <div class="row justify-content-center mt-2">
+                  <div class="col">
+                    <button kendoButton [disabled]="loadingDisableBypassMode" (click)="disableBypassMode()"
+                      rounded="large" size="large" fillMode="outline">
+                      <span class="spinner-border spinner-border-sm me-2" *ngIf="loadingDisableBypassMode"></span>
+                      <span>
+                        <fa-icon [icon]="faXmark" class="me-2"></fa-icon>
+                        Disable Bypass Mode
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </ng-template>
+          </kendo-tabstrip-tab>
+        </kendo-tabstrip>
+      </div>
+    </div>
+  </div>
+</main>

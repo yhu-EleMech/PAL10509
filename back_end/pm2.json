@@ -1,0 +1,12 @@
+{
+  "apps": [
+    {
+      "name": "portalogic-cpp",
+      "script": "/home/elemech/Documents/pal/portalogic",
+      "max_memory_restart": "512M",
+      "error_file": "/var/www/html/logs/portalogic-cpp-error.log",
+      "kill_timeout": 5000,
+      "restart_delay": 5000
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "configurations": [
+    {
+      "name": "Linux",
+      "includePath": ["${workspaceFolder}/**"],
+      "defines": [
+        "MATRIX_DISPLAY_USED",
+        "PRINTER_USED",
+        "MODBUS_USED",
+        "RESTCLIENT_USED",
+        "SAMPLER_USED",
+        "EPORT_USED",
+        "STREAM_EVENTS_USED",
+        "PLCTAG_USED",
+        "ETH_SOCKET_USED",
+        "WEB_SOCKET_USED"
+      ],
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "c11",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "clang-x64",
+      "configurationProvider": "ms-vscode.makefile-tools"
+    }
+  ],
+  "version": 4
+}

@@ -1,0 +1,74 @@
+.fillPointSelection {
+  background-color: #485464;
+  width: 400px;
+  border-radius: 25px;
+}
+
+.fillPointSelectionStatus {
+  background-color: green;
+  width: 300px;
+  border-radius: 25px;
+}
+
+.fiveInchFlowStatus {
+  font-size: 34pt;
+  font-family: Glacial-Indifference-Bold;
+}
+
+.fiveInchFlowDisp {
+  font-size: 26pt;
+  font-family: Glacial-Indifference-Regular;
+}
+
+.fiveInchKeypadButton {
+  height: 45px;
+  width: 45px;
+}
+
+
+/***************** Animations *****************/
+/* #region */
+
+/* .custom_pulse {
+  animation: pulse-animation 2s infinite;
+}
+
+@keyframes pulse-animation {
+  0% {
+    box-shadow: 0 0 0 0px rgba(0, 0, 0, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(0, 0, 0, 0);
+  }
+}
+
+.custom_wobble {
+  animation: wobble-animation 2s infinite;
+}
+
+@keyframes wobble-animation {
+  0% {
+    transform: translateX(0%);
+  }
+  15% {
+    transform: translateX(-1%) rotate(-1deg);
+  }
+  30% {
+    transform: translateX(1%) rotate(1deg);
+  }
+  45% {
+    transform: translateX(-1%) rotate(-1deg);
+  }
+  60% {
+    transform: translateX(1%) rotate(1deg);
+  }
+  75% {
+    transform: translateX(-1%) rotate(-1deg);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* #endregion */
+

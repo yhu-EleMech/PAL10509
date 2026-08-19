@@ -1,0 +1,40 @@
+export interface NetworkEntries {
+  // bridge
+  bridgeEnabled: boolean | null,
+  bridgeMac1: string,
+  bridgeMac2: string,
+  bridgeGateway: string,
+  bridgeNameserver1: string,
+  bridgeNameserver2: string,
+  bridgeIpAddress: string,
+  bridgeCidr: number,
+  // general
+  controllerIPaddress: string,
+  readerIPaddress: string,
+  ntpServer: string,
+  // eth0
+  eth0Enabled: boolean | null,
+  eth0Mac: string,
+  eth0Gateway: string,
+  eth0Nameserver1: string,
+  eth0Nameserver2: string,
+  eth0IpAddress: string,
+  eth0Cidr: number,
+  // eth1
+  eth1Enabled: boolean | null,
+  eth1Mac: string,
+  eth1Gateway: string,
+  eth1Nameserver1: string,
+  eth1Nameserver2: string,
+  eth1IpAddress: string,
+  eth1Cidr: number,
+  // wifi
+  wifiEnabled: boolean | null,
+  wifiGateway: string,
+  wifiNameserver1: string,
+  wifiNameserver2: string,
+  wifiIpAddress: string,
+  wifiCidr: number,
+  wifiSSID: string,
+  wifiSSIDpassword: string,
+}

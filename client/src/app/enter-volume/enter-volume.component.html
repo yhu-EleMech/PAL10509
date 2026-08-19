@@ -1,0 +1,285 @@
+<main>
+  <section class="secondaryBackground">
+    <div class="">
+      <div class="hero-one">
+        <!-- 5" Screen -->
+        <div *ngIf="config?.fiveInchScreenUsed">
+          <div *ngIf="config?.keypadUsed">
+            <div class="container-fluid">
+              <!-- Header -->
+              <div class="row justify-content-center">
+                <div class="col text-center portalogicBlue">
+                  <span class="fiveInchScreenBold">
+                    <span *ngIf="fillStation" class="instruction-text">INPUT VOLUME AMOUNT</span>
+                    <span *ngIf="dumpStation" class="instruction-text">ENTER LOAD VOLUME</span>
+                  </span>
+                </div>
+              </div>
+              <!-- Volume -->
+              <div class="row justify-content-center" style="margin-top: 20px;">
+                <div class="col-8 text-end">
+                  <kendo-numerictextbox #requestedVolumeChild [value]="requestedVolume" [spinners]="false"
+                    [format]="'n0'" [min]="1" [max]="99999" [autoCorrect]="'true'" class="requestedVolumeFiveInchScreen"
+                    (focus)="requestedVolumeFocus()">
+                  </kendo-numerictextbox>
+                </div>
+                <div class="col-4">
+                  <span class="fiveInchScreenRegular">{{
+                    config?.unitName
+                    }}</span>
+                </div>
+              </div>
+              <!-- then press Enter -->
+              <div class="row justify-content-center" style="margin-top: 30px;">
+                <div class="col text-center">
+                  <span class="fiveInchScreenRegular">then press
+                  </span>
+                  <img src="assets/Enter_button.png" class="fiveInchScreenKeypadButtonLarge" />
+                </div>
+              </div>
+            </div>
+            <!-- Footer -->
+            <footer class="fixed-bottom">
+              <div class="container-fluid">
+                <div class="row justify-content-center mb-3">
+                  <div class="col text-center">
+                    <span class="fiveInchScreenSmall">press </span>
+                    <img src="assets/Clear_button.png" class="fiveInchScreenKeypadButton" />
+                    <!-- <img src="assets/Pause_button.png" class="fiveInchScreenKeypadButton" /> -->
+                    <span class="fiveInchScreenSmall"> to
+                      delete</span>
+                  </div>
+                </div>
+                <div class="row justify-content-center mb-3">
+                  <div class="col text-center">
+                    <span class="fiveInchScreenSmall">press </span>
+                    <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButton" />
+                    <span class="fiveInchScreenSmall"> to
+                      logout</span>
+                  </div>
+                </div>
+              </div>
+            </footer>
+          </div>
+          <div class="split-screen">
+            <div class="left-side">
+              <div class="row">
+                <div *ngIf="!config?.keypadUsed">
+                  <div class="container-fluid keypadLayout">
+                    <!-- Header -->
+                    <div class="row justify-content-center">
+                      <div class="col text-center main-text">
+                        <span class="fiveInchScreenBold">
+                          <span *ngIf="fillStation">INPUT VOLUME AMOUNT</span>
+                          <span *ngIf="dumpStation">ENTER LOAD VOLUME</span>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="input-box-enter-two" style="padding-top: 0rem !important;">
+                      <!-- Volume -->
+                      <div class="row" style="padding-bottom: 1rem !important;">
+                        <div class="col-12">
+                          <div class="" style="padding-top: 6rem !important;">
+                            <div class="col-8 text-end">
+                              <kendo-numerictextbox #requestedVolumeChild [value]="requestedVolume" [spinners]="false"
+                                [format]="'n0'" [min]="1" [max]="99999" [autoCorrect]="'true'"
+                                class="requestedVolumeFiveInchScreen input-box no-cursor noselect" [value]="kbValue"
+                                (focus)="requestedVolumeFocus()">
+                              </kendo-numerictextbox>
+                            </div>
+                            <div class="col-4"></div> <!-- Empty column for alignment purposes -->
+                          </div>
+                          <div class="">
+                            <div class="text-end">
+                              <span class="fiveInchScreenRegular main-text no-cursor noselect">{{ config?.unitName
+                                }}</span>
+                            </div>
+                            <div class="col-4"></div> <!-- Empty column for alignment purposes -->
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Logout, Back, Submit -->
+                      <div class="row nav-buttons" style="padding-top: 3rem !important;">
+                        <!-- Logout -->
+                        <!-- <div class="col-4 text-center">
+                        <button kendoButton (click)="logout();"
+                          class="fiveInchScreenFooterButtons text-white logoutButton" rounded="large" size="large"
+                          fillMode="outline">
+                          <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+                          Logout
+                        </button>
+                      </div> -->
+                        <!-- Back -->
+                        <!-- <div class="col-4 text-center" *ngIf="showBackButton">
+                        <button kendoButton (click)="back();" class="fiveInchScreenFooterButtons text-white backButton"
+                          rounded="large" size="large" fillMode="outline">
+                          <fa-icon [icon]="faArrowLeft" style="margin-right: 10px;"></fa-icon>
+                          Back
+                        </button>
+                      </div> -->
+                        <!-- Proceed -->
+                        <div class="col-4 text-center">
+                          <button disabled (click)="submit();"
+                            class="fiveInchScreenFooterButtons text-white submitButton no-cursor noselect"
+                            rounded="large" size="large">
+                            Press Enter
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 10" Screen -->
+        <div *ngIf="config?.tenInchScreenUsed">
+          <div *ngIf="!config?.keypadUsed">
+            <div *ngIf="config?.showSpanishTextUsed">
+              <div class="container-fluid">
+                <!-- Header -->
+                <div class="row justify-content-center">
+                  <div class="col text-center portalogicBlue">
+                    <span class="tenInchScreenBold" *ngIf="!spanishSelected">
+                      <!-- ENTER VOLUME
+                     -->
+                      ENTER REQUIRED VOLUME
+                    </span>
+                    <span class="tenInchScreenBoldSmall" *ngIf="spanishSelected">
+                      INGRESE EL VOLUMEN REQUERIDO
+                    </span>
+                  </div>
+                </div>
+                <!-- Volume -->
+                <div class="row justify-content-center" style="margin-top: 20px;">
+                  <div class="col-4 text-end">
+                    <kendo-numerictextbox #requestedVolumeChild [value]="kbValue" [spinners]="false" [format]="'n0'"
+                      [min]="1" [max]="99999" [autoCorrect]="'true'" class="requestedVolumeTenInchScreen">
+                    </kendo-numerictextbox>
+                  </div>
+                  <div class="col-4">
+                    <span class="tenInchScreenRegular">
+                      <div *ngIf="!spanishSelected">
+                        {{ config?.unitName }}
+                      </div>
+                      <div *ngIf="spanishSelected">
+                        Barriles
+                      </div>
+                    </span>
+                  </div>
+                </div>
+                <!-- Keyboard -->
+                <div class="row justify-content-center" style="margin-top: 30px;">
+                  <!-- Keyboard -->
+                  <div class="col text-center">
+                    <div class="simple-keyboard"></div>
+                  </div>
+                </div>
+                <!-- Logout, Back, Submit -->
+                <div class="row fixed-bottom justify-content-center" style="margin-bottom: 30px;">
+                  <!-- Logout -->
+                  <div class="col-4 text-center">
+                    <button kendoButton (click)="logout();" class="tenInchScreenFooterButtons text-danger">
+                      <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+                      <span *ngIf="!spanishSelected">
+                        Logout
+                      </span>
+                      <span *ngIf="spanishSelected">
+                        Desconectar
+                      </span>
+                    </button>
+                  </div>
+                  <!-- Back -->
+                  <div class="col-4 text-center">
+                    <button kendoButton (click)="back();" class="tenInchScreenFooterButtons text-info">
+                      <fa-icon [icon]="faArrowLeft" style="margin-right: 10px;"></fa-icon>
+                      <span *ngIf="!spanishSelected">
+                        Back
+                      </span>
+                      <span *ngIf="spanishSelected">
+                        Espalda
+                      </span>
+                    </button>
+                  </div>
+                  <!-- Submit -->
+                  <div class="col-4 text-center">
+                    <button kendoButton (click)="submit();" class="tenInchScreenFooterButtons text-success">
+                      <fa-icon [icon]="faCheck" style="margin-right: 10px;"></fa-icon>
+                      <span *ngIf="!spanishSelected">
+                        Submit
+                      </span>
+                      <span *ngIf="spanishSelected">
+                        Enviar
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="!config?.showSpanishTextUsed">
+              <div class="container-fluid">
+                <!-- Header -->
+                <div class="row justify-content-center">
+                  <div class="col text-center portalogicBlue">
+                    <span class="tenInchScreenBold">
+                      ENTER VOLUME
+                    </span>
+                  </div>
+                </div>
+                <!-- Volume -->
+                <div class="row justify-content-center" style="margin-top: 20px;">
+                  <div class="col-4 text-end">
+                    <kendo-numerictextbox #requestedVolumeChild [value]="kbValue" [spinners]="false" [format]="'n0'"
+                      [min]="1" [max]="99999" [autoCorrect]="'true'" class="requestedVolumeTenInchScreen">
+                    </kendo-numerictextbox>
+                  </div>
+                  <div class="col-4">
+                    <span class="tenInchScreenRegular">
+                      {{ config?.unitName }}
+                    </span>
+                  </div>
+                </div>
+                <!-- Keyboard -->
+                <div class="row justify-content-center" style="margin-top: 30px;">
+                  <!-- Keyboard -->
+                  <div class="col text-center">
+                    <div class="simple-keyboard"></div>
+                  </div>
+                </div>
+                <!-- Logout, Back, Submit -->
+                <div class="row fixed-bottom justify-content-center" style="margin-bottom: 30px;">
+                  <!-- Logout -->
+                  <div class="col-4 text-center">
+                    <button kendoButton (click)="logout();" class="tenInchScreenFooterButtons text-white logoutButton"
+                      rounded="large" size="large" fillMode="outline">
+                      <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+                      Logout
+                    </button>
+                  </div>
+                  <!-- Back -->
+                  <div class="col-4 text-center">
+                    <button kendoButton (click)="back();" class="tenInchScreenFooterButtons text-white backButton"
+                      rounded="large" size="large" fillMode="outline">
+                      <fa-icon [icon]="faArrowLeft" style="margin-right: 10px;"></fa-icon>
+                      Back
+                    </button>
+                  </div>
+                  <!-- Submit -->
+                  <div class="col-4 text-center">
+                    <button kendoButton (click)="submit();" class="tenInchScreenFooterButtons text-white submitButton"
+                      rounded="large" size="large" fillMode="outline">
+                      <fa-icon [icon]="faCheck" style="margin-right: 10px;"></fa-icon>
+                      Submit
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

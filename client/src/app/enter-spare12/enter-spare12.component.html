@@ -1,0 +1,94 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div *ngIf="!config?.keypadUsed">
+      <div class="container-fluid">
+        <!-- Header -->
+        <div class="row justify-content-center">
+          <div class="col text-center portalogicBlue">
+            <span class="tenInchScreenBold" *ngIf="!spanishSelected">
+              ENTER DRIVER/TRUCK NUMBER
+            </span>
+            <span class="tenInchScreenBoldSmall" *ngIf="spanishSelected">
+              INGRESE EL NÚMERO DEL CONDUCTOR/CAMIÓN
+            </span>
+            <span>
+            </span>
+          </div>
+        </div>
+        <!-- Note -->
+        <div class="row justify-content-center">
+          <div class="col text-center">
+            <span class="tenInchScreenSmaller" *ngIf="config?.showSpanishTextUsed">
+              <i>
+                <span *ngIf="!spanishSelected">
+                  (Optional) Press Submit to skip
+                </span>
+                <span *ngIf="spanishSelected">
+                  (Opcional ) Presione siguiente para saltar este paso
+                </span>
+              </i>
+            </span>
+          </div>
+        </div>
+        <!-- Input -->
+        <div class="row justify-content-center" style="margin-top: 10px;">
+          <div class="col text-center">
+            <kendo-maskedtextbox #Spare12Child [value]="kbValue" class="EnterSpare12TenInchScreen"
+              (focus)="spare12focus()">
+            </kendo-maskedtextbox>
+          </div>
+        </div>
+        <!-- Keyboard -->
+        <div class="row justify-content-center" style="margin-top: 20px;">
+          <!-- Keyboard -->
+          <div class="col text-center">
+            <div class="simple-keyboard"></div>
+          </div>
+        </div>
+        <!-- Logout, Back, Submit -->
+        <div class="row fixed-bottom justify-content-center" style="margin-bottom: 30px;">
+          <!-- Logout -->
+          <div class="col-4 text-center">
+            <button kendoButton (click)="logout();" class="tenInchScreenFooterButtons text-danger">
+              <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+              <span *ngIf="!spanishSelected">
+                Logout
+              </span>
+              <span *ngIf="spanishSelected">
+                Desconectar
+              </span>
+            </button>
+          </div>
+          <!-- Back -->
+          <div class="col-4 text-center">
+            <button kendoButton (click)="back();" class="tenInchScreenFooterButtons text-info">
+              <fa-icon [icon]="faArrowLeft" style="margin-right: 10px;"></fa-icon>
+              <span *ngIf="!spanishSelected">
+                Back
+              </span>
+              <span *ngIf="spanishSelected">
+                Espalda
+              </span>
+            </button>
+          </div>
+          <!-- Submit -->
+          <div class="col-4 text-center">
+            <button kendoButton (click)="submit();" class="tenInchScreenFooterButtons text-success">
+              <fa-icon [icon]="faCheck" style="margin-right: 10px;"></fa-icon>
+              <span *ngIf="!spanishSelected">
+                Submit
+              </span>
+              <span *ngIf="spanishSelected">
+                Enviar
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

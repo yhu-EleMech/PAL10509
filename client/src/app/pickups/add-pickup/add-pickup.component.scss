@@ -1,0 +1,49 @@
+// 5" Screen
+
+.addPickupFiveInchScreenAddress {
+  input {
+    width: 800px;
+    font-size: 40pt;
+  }
+}
+
+.addPickupFiveInchScreenCity {
+  input {
+    width: 600px;
+    font-size: 40pt;
+  }
+}
+
+.addPickupFiveInchScreenNumber {
+  width: 300px;
+
+  input {
+    width: 300px;
+    font-size: 40pt !important;
+  }
+}
+
+// 10" Screen
+
+.addPickupTenInchScreenAddress {
+  input {
+    width: 905px;
+    font-size: 40pt;
+  }
+}
+
+.addPickupTenInchScreenCity {
+  input {
+    width: 630px;
+    font-size: 40pt;
+  }
+}
+
+.addPickupTenInchScreenNumber {
+  width: 300px;
+
+  input {
+    width: 300px;
+    font-size: 40pt !important;
+  }
+}

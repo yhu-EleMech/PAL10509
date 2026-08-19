@@ -1,0 +1,25 @@
+.productTypeFiveInchScreen {
+  width: 500px;
+  font-size: 20pt;
+
+  span {
+    text-align: center;
+  }
+}
+
+.productTypeTenInchScreen {
+  width: 720px;
+  font-size: 30pt;
+
+  span {
+    text-align: center;
+  }
+}
+
+.productTypeTenInchSelection {
+  background-color: #485464;
+  width: 500px;
+  border-radius: 25px;
+  color: white;
+  padding: 30px;
+}

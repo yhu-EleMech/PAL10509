@@ -1,0 +1,185 @@
+<main>
+  <section class="secondaryBackground">
+    <div class="">
+      <!-- 5" Screen -->
+      <div>
+        <div>
+          <div class="container-fluid receipt-container">
+            <!-- Header -->
+            <div class="row justify-content-center">
+              <div class="col text-center main-text">
+                <span class="fiveInchScreenBold no-cursor noselect" style="font-size: 56pt !important">CONFIRM
+                  PURCHASE</span>
+              </div>
+            </div>
+            <!-- Flow Meter Used -->
+            <div class="receipt-area" style="height: 80vh !important;">
+              <div class=" mx-auto receipt-box" style="margin-top: 1.5rem;">
+                <div class="receipt-card">
+                  <!--Units -->
+                  <div class="row justify-content-center">
+                    <!--<h4 class="receipt-text" style="text-align: center; text-transform: uppercase;">Receipt</h4>-->
+                    <div class="col-8">
+                      <span class="fiveInchScreenMedium receipt-text no-cursor noselect"
+                        style="font-size: 2rem !important;">
+                        <p>Units:</p>
+                      </span>
+                    </div>
+                    <div class="col text-start">
+                      <span class="fiveInchScreenMedium text-start receipt-text no-cursor noselect"
+                        style="font-size: 2rem !important;">
+                        {{ config?.unitName }}
+                      </span>
+                    </div>
+                  </div>
+                  <!-- Requested Volume -->
+                  <div class="row justify-content-center">
+                    <div class="col-8">
+                      <span class="fiveInchScreenMedium receipt-text no-cursor noselect"
+                        style="font-size: 2rem !important;">
+                        <p>Requested Volume:</p>
+                      </span>
+                    </div>
+                    <div class="col text-start">
+                      <div *ngIf="loading; else confirmVolume">
+                        <kendo-loader type="converging-spinner" themeColor="tertiary"></kendo-loader>
+                      </div>
+                      <ng-template #confirmVolume>
+                        <span class="fiveInchScreenMedium text-start receipt-text no-cursor noselect"
+                          style="font-size: 2rem !important;">
+                          {{ purchaseVolume | number:'1.0-0' }}
+                        </span>
+                      </ng-template>
+                    </div>
+                  </div>
+                  <!-- Volume Total Amount -->
+                  <div class="row justify-content-center">
+                    <div class="col-8">
+                      <span class="fiveInchScreenMedium receipt-text no-cursor noselect"
+                        style="font-size: 2rem !important;">
+                        <p>Total Amount:</p>
+                      </span>
+                    </div>
+                    <div class="col text-start">
+                      <div *ngIf="loading; else confirmAmount">
+                        <kendo-loader type="converging-spinner" themeColor="tertiary"></kendo-loader>
+                      </div>
+                      <ng-template #confirmAmount>
+                        <span class="fiveInchScreenMedium text-start receipt-text no-cursor noselect"
+                          style="font-size: 2rem !important;">
+                          {{ purchaseAmount | currency }}
+                        </span>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <!-- Logout, Stop, Pause, Start -->
+                <div class="nav-buttons" style="padding-top: 2.5rem !important;">
+                  <!-- Logout -->
+                  <div class="col-4 text-center">
+                    <div>
+                      <button
+                        class="fiveInchScreenFooterButtons text-white logoutButton dispense-btns no-cursor noselect"
+                        rounded="large" size="large" (click)="back()">
+                        Stop
+                      </button>
+                    </div>
+                  </div>
+                  <!-- Start -->
+                  <div class="col-4 text-center">
+                    <div>
+                      <button class="fiveInchScreenFooterButtons text-white submitButton dispense-btns no-cursor"
+                        rounded="large" size="large" [disabled]="loading" (click)="submit()">
+                        Start
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Thank You -->
+              <!--
+            <div class="row justify-content-center" [style.margin-top]="debitAccount ? '5px' : '30px'">
+              <div class="col text-center">
+                <span class="fiveInchScreenBold portapayGreen">THANK YOU</span>
+              </div>
+            </div> -->
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 10" Screen -->
+      <div *ngIf="config?.tenInchScreenUsed">
+        <div class="container-fluid">
+          <!-- Header -->
+          <div class="row justify-content-center">
+            <div class="col text-center portalogicBlue">
+              <span class="tenInchScreenBold" *ngIf="!spanishSelected">
+                STATION READY
+              </span>
+              <span class="tenInchScreenBold" *ngIf="spanishSelected">
+                ESTACIÓN LISTA
+              </span>
+            </div>
+          </div>
+          <!-- Volume -->
+          <div class="row justify-content-center" style="margin-top: 70px;">
+            <div class="col text-center">
+              <span class="tenInchScreenRegular" *ngIf="!spanishSelected">
+                Volume: {{ user?.requestedVolume | number }} Barrels
+              </span>
+              <span class="tenInchScreenRegular" *ngIf="spanishSelected">
+                Volumen: {{ user?.requestedVolume | number }} Barriles
+              </span>
+            </div>
+          </div>
+          <!-- Begin Dispensing -->
+          <div class="row justify-content-center" style="margin-top: 80px;">
+            <div class="col text-center">
+              <div class="mx-auto confirmDispensingTenInchStart tenInchScreenRegular" (click)="submit();">
+                <div *ngIf="!spanishSelected">
+                  <fa-icon [icon]="faTint" style="margin-right: 10px;"></fa-icon>
+                  START WATER
+                </div>
+                <div *ngIf="spanishSelected">
+                  <fa-icon [icon]="faTint" style="margin-right: 10px;"></fa-icon>
+                  INICIO DE AGUA
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Logout, Back -->
+          <div class="row fixed-bottom justify-content-center" style="margin-bottom: 30px;">
+            <!-- Logout -->
+            <div class="col-4 text-center">
+              <button kendoButton (click)="logout();" class="tenInchScreenSmall text-danger">
+                <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+                <span *ngIf="!spanishSelected">
+                  Logout
+                </span>
+                <span *ngIf="spanishSelected">
+                  Desconectar
+                </span>
+              </button>
+            </div>
+            <!-- Back -->
+            <div class="col-4 text-center">
+              <button kendoButton (click)="back();" class="tenInchScreenSmall text-info">
+                <fa-icon [icon]="faArrowLeft" style="margin-right: 10px;"></fa-icon>
+                <span *ngIf="!spanishSelected">
+                  Back
+                </span>
+                <span *ngIf="spanishSelected">
+                  Espalda
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,57 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Portalogic Logo -->
+      <div class="row justify-content-center" style="margin-top: 30px;">
+        <div class="col text-center">
+          <img src="assets/Portalogic_Logo_2_Color_RGB_475x84.png" />
+        </div>
+      </div>
+      <!-- Instructions -->
+      <div class="row justify-content-center" style="margin-top: 35px;">
+        <div class="col text-center my-auto">
+          <span class="tenInchScreenRegular">Select language</span>
+          <span class="tenInchScreenRegular" *ngIf="config?.showSpanishTextUsed">
+            <br />
+            <i>
+              Seleccione el idioma
+            </i>
+          </span>
+        </div>
+      </div>
+      <!-- Language Selection -->
+      <div class="row justify-content-center" style="margin-top: 90px;">
+        <!-- English -->
+        <div class="col-6 text-center text-white">
+          <div class="mx-auto languageSelection" (click)="englishSelected();">
+            <br />
+            <br />
+            <span class="tenInchScreenSmall">
+              English
+            </span>
+            <br />
+            <br />
+            <br />
+          </div>
+        </div>
+        <!-- Spanish -->
+        <div class="col-6 text-center text-white">
+          <div class="mx-auto languageSelection" (click)="spanishSelected();">
+            <br />
+            <br />
+            <span class="tenInchScreenSmall">
+              Español
+            </span>
+            <br />
+            <br />
+            <br />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

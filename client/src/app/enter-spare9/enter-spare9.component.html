@@ -1,0 +1,51 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Header -->
+      <div class="row justify-content-center">
+        <div class="col text-center portalogicBlue">
+          <span class="fiveInchScreenBold">ENTER DUMP TYPE
+          </span>
+        </div>
+      </div>
+      <!-- Option 1 -->
+      <div class="row justify-content-center" style="margin-top: 140px;">
+        <div class="col-2 align-middle text-center">
+          <img src="assets/1_button.png" class="fiveInchScreenKeypadButtonSmall" />
+        </div>
+        <div class="col-8 align-middle text-start">
+          <span class="fiveInchScreenRegular"> Class 3 -
+            Gravity
+          </span>
+        </div>
+      </div>
+      <!-- Option 2 -->
+      <div class="row justify-content-center" style="margin-top: 30px;">
+        <div class="col-2 align-middle text-center">
+          <img src="assets/2_button.png" class="fiveInchScreenKeypadButtonSmall" />
+        </div>
+        <div class="col-8 align-middle text-start">
+          <span class="fiveInchScreenRegular"> Class 4 - Pump
+          </span>
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="fixed-bottom">
+      <div class="container-fluid">
+        <div class="row justify-content-center mb-3">
+          <div class="col text-center">
+            <span class="fiveInchScreenSmall">press </span>
+            <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButton" />
+            <span class="fiveInchScreenSmall"> to
+              logout</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+  </div>
+</main>

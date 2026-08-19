@@ -1,0 +1,84 @@
+<main>
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div *ngIf="config?.keypadUsed">
+      <div class="container-fluid">
+        <!-- Header -->
+        <div class="row justify-content-center">
+          <div class="col text-center portalogicBlue">
+            <span class="tenInchScreenBold" *ngIf="!spanishSelected">
+              CONFIRM WASTE STREAM
+            </span>
+          </div>
+        </div>
+        <!-- Volume -->
+        <div class="row justify-content-center" style="margin-top: 20px;">
+          <div class="col-3 tenInchScreenSmall">
+            Volume:
+          </div>
+          <div class="col-8 tenInchScreenSmall">
+            {{ user?.truckCapacity }}
+          </div>
+        </div>
+        <!-- Name -->
+        <div class="row justify-content-center" style="margin-top: 10px;">
+          <div class="col-3 tenInchScreenSmall">
+            Name:
+          </div>
+          <div class="col-8 tenInchScreenSmall">
+            {{ user?.manifestPickups[0].WasteGeneratorName }}
+          </div>
+        </div>
+        <!-- Address -->
+        <div class="row justify-content-center" style="margin-top: 10px;">
+          <div class="col-3 tenInchScreenSmall">
+            Address:
+          </div>
+          <div class="col-8 tenInchScreenSmall">
+            {{ user?.manifestPickups[0].Address }}
+          </div>
+        </div>
+        <!-- City, State ZIP -->
+        <div class="row justify-content-center" style="margin-top: 10px;">
+          <div class="col-3">
+          </div>
+          <div class="col-8 tenInchScreenSmall">
+            {{ user?.manifestPickups[0].City }}, {{ user?.manifestPickups[0].State }} {{ user?.manifestPickups[0].Zip }}
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <footer class="fixed-bottom">
+        <div class="container-fluid">
+          <!-- then press enter -->
+          <div class="row justify-content-center mb-3">
+            <div class="col text-center">
+              <span class="fiveInchScreenRegular">press
+              </span>
+              <img src="assets/Enter_button.png" class="fiveInchScreenKeypadButtonLarge" />
+              <span class="fiveInchScreenRegular"> to confirm
+              </span>
+            </div>
+          </div>
+          <div class="row justify-content-center mb-3">
+            <div class="col text-center">
+              <span class="fiveInchScreenRegular">press
+              </span>
+              <img src="assets/Clear_button.png" class="fiveInchScreenKeypadButtonLarge" />
+              <span class="fiveInchScreenRegular"> to
+                go back</span>
+            </div>
+          </div>
+          <div class="row justify-content-center mb-3">
+            <div class="col text-center">
+              <span class="fiveInchScreenRegular">press
+              </span>
+              <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButtonLarge" />
+              <span class="fiveInchScreenRegular"> to
+                logout</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</main>

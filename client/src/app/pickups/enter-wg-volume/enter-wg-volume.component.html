@@ -1,0 +1,60 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Header -->
+      <div class="row justify-content-center">
+        <div class="col text-center portalogicBlue">
+          <span class="tenInchScreenBold">
+            ENTER PICKUP VOLUME
+          </span>
+        </div>
+      </div>
+      <!-- Volume -->
+      <div class="row justify-content-center" style="margin-top: 100px;">
+        <div class="col-8 text-end">
+          <kendo-numerictextbox #enterWgVolumeChild [value]="enterWgVolume" [spinners]="false" [format]="'n0'" [min]="1"
+            [max]="99999" [autoCorrect]="'true'" class="enterWgVolumeTenInchScreen">
+          </kendo-numerictextbox>
+        </div>
+        <div class="col-4">
+          <span class="tenInchScreenRegular">{{
+            config?.unitName
+            }}</span>
+        </div>
+      </div>
+      <!-- then press Enter -->
+      <div class="row justify-content-center" style="margin-top: 30px;">
+        <div class="col text-center">
+          <span class="tenInchScreenRegular">then press
+          </span>
+          <img src="assets/Enter_button.png" class="tenInchScreenKeypadButtonLarge" />
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="fixed-bottom">
+      <div class="container-fluid">
+        <div class="row justify-content-center mb-3">
+          <div class="col text-center">
+            <span class="tenInchScreenSmall">press </span>
+            <img src="assets/Clear_button.png" class="tenInchScreenKeypadButton" />
+            <span class="tenInchScreenSmall"> to
+              delete</span>
+          </div>
+        </div>
+        <div class="row justify-content-center mb-3">
+          <div class="col text-center">
+            <span class="tenInchScreenSmall">press </span>
+            <img src="assets/Stop_button.png" class="tenInchScreenKeypadButton" />
+            <span class="tenInchScreenSmall"> to
+              logout</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</main>

@@ -1,0 +1,25 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Thank You -->
+      <div class="row justify-content-center" style="margin-top: 30px;">
+        <div class="col text-center">
+          <span class="fiveInchScreenCountdown portalogicBlue">TANK FLUSH IN PROGRESS</span>
+        </div>
+      </div>
+      <!-- Receipt -->
+      <div class="row justify-content-center">
+        <div class="col text-center">
+          <span class="fiveInchScreenRegular">
+            {{ timeLeft }} seconds remaining
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+    TODO
+  </div>
+</main>

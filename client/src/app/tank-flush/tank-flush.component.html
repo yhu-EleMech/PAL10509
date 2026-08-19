@@ -1,0 +1,68 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Header -->
+      <div class="row justify-content-center">
+        <div class="col text-center portalogicBlue">
+          <span class="fiveInchScreenBold">FLUSH TANK?</span>
+        </div>
+      </div>
+      <!-- Yes Button -->
+      <div class="row justify-content-center" style="margin-top: 90px;">
+        <!-- Start -->
+        <div class="col-4 text-center">
+          <img src="assets/Start_button.png" class="fiveInchScreenKeypadButtonLarge" />
+        </div>
+        <!-- Yes -->
+        <div class="col-2 text-center">
+          <span class="fiveInchScreenRegular"> Yes</span>
+        </div>
+      </div>
+      <!-- No Button -->
+      <div class="row justify-content-center mt-4">
+        <div class="col-4 text-center">
+          <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButtonLarge" />
+        </div>
+        <!-- No -->
+        <div class="col-2 text-center">
+          <span class="fiveInchScreenRegular"> No</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div *ngIf="config?.keypadUsed">
+      <div class="container-fluid">
+        <!-- Header -->
+        <div class="row justify-content-center">
+          <div class="col text-center portalogicBlue">
+            <span class="tenInchScreenBold">FLUSH TANK?</span>
+          </div>
+        </div>
+        <!-- Yes Button -->
+        <div class="row justify-content-center" style="margin-top: 200px;">
+          <!-- Start -->
+          <div class="col-4 text-center">
+            <img src="assets/Start_button.png" class="tenInchScreenKeypadButtonLarge" />
+          </div>
+          <!-- Yes -->
+          <div class="col-2 text-center">
+            <span class="tenInchScreenRegular"> Yes</span>
+          </div>
+        </div>
+        <!-- No Button -->
+        <div class="row justify-content-center" style="margin-top: 30px;">
+          <div class="col-4 text-center">
+            <img src="assets/Stop_button.png" class="tenInchScreenKeypadButtonLarge" />
+          </div>
+          <!-- No -->
+          <div class="col-2 text-center">
+            <span class="tenInchScreenRegular"> No</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

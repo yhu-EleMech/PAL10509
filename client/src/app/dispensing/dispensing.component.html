@@ -1,0 +1,384 @@
+<main>
+  <section class="secondaryBackground">
+    <div class="backgroundBlur">
+      <!-- 5" Screen -->
+      <div *ngIf="config?.fiveInchScreenUsed">
+        <div *ngIf="config?.keypadUsed">
+          <div class="container-fluid">
+            <!-- Header -->
+            <div class="row justify-content-center">
+              <div class="col text-center portalogicBlue">
+                <span class="fiveInchScreenBold instruction-text">{{ title }}</span>
+              </div>
+            </div>
+            <!-- Flow Meter Used -->
+            <div *ngIf="config?.flowMeterUsed">
+              <!-- Flow Accumulation -->
+              <div class="row justify-content-center" *ngIf="!highLevel" style="margin-top: 30px;">
+                <!-- Flow -->
+                <div class="col text-center no-cursor noselect">
+                  <div>
+                    <span class="fiveInchScreenFlowAcc no-cursor noselect">{{ flowAcc }}</span>
+                  </div>
+                </div>
+              </div>
+              <!-- No High Level -->
+              <div class="row justify-content-center" style="margin-top: 0px;" *ngIf="!highLevel">
+                <!-- No High Level -->
+                <div class="col text-center">
+                  <span class="fiveInchScreenSmall no-cursor noselect">Units: {{ config?.unitName }}</span>
+                </div>
+                <div *ngIf="config?.flowRateUsed" class="col text-center">
+                  <span class="fiveInchScreenSmall no-cursor noselect">{{ flowRate | number: "0.0-0" }} {{
+                    config?.unitNamePerMin }}</span>
+                </div>
+                <div *ngIf="config?.flowPHused" class="col text-center">
+                  <span class="fiveInchScreenSmall no-cursor noselect">{{ flowPH }} pH</span>
+                </div>
+              </div>
+              <!-- High Level Message -->
+              <div class="row justify-content-center" style="margin-top: 30px;" *ngIf="highLevel">
+                <div class="col text-center" style="margin-top: 20px;">
+                  <span class="fiveInchScreenRegular">High Level Detected</span>
+                  <br />
+                  <span class="fiveInchScreenRegular">Valve Closed</span>
+                  <br />
+                  <span class="fiveInchScreenRegular">Please Wait...</span>
+                </div>
+              </div>
+            </div>
+            <!-- Flow Meter Not Used -->
+            <div *ngIf="!config?.flowMeterUsed">
+              <!-- Valve Status -->
+              <div class="row justify-content-center" *ngIf="!highLevel" style="margin-top: 80px;">
+                <!-- Valve Status -->
+                <div class="col text-center">
+                  <div>
+                    <span class="fiveInchScreenValveStatus" *ngIf="flowStarted">Valve Open</span>
+                    <span class="fiveInchScreenValveStatus" *ngIf="!flowStarted">Valve Closed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Footer -->
+          <footer class="fixed-bottom">
+            <div class="container-fluid">
+              <div class="row justify-content-center mb-3">
+                <div *ngIf="!flowStarted" class="col text-center">
+                  <span class="fiveInchScreenSmall">press </span>
+                  <img src="assets/Start_button.png" class="fiveInchScreenKeypadButton" />
+                  <span class="fiveInchScreenSmall"> to
+                    open the valve</span>
+                </div>
+                <div *ngIf="flowStarted" class="col text-center">
+                  <span class="fiveInchScreenSmall">press </span>
+                  <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButton" />
+                  <span class="fiveInchScreenSmall"> to
+                    end the transaction</span>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </div>
+        <div *ngIf="!config?.keypadUsed">
+          <div class="container-fluid">
+            <!-- Header -->
+            <div class="row justify-content-center">
+              <div class="col text-center main-text" style="max-width: 80% !important">
+                <span class="fiveInchScreenBold instruction-text top-text-break no-cursor noselect">{{ title }}</span>
+              </div>
+            </div>
+            <!-- Flow Meter Used -->
+            <div *ngIf="config?.flowMeterUsed">
+              <!-- Flow Accumulation -->
+              <div class="row justify-content-center"
+                [ngClass]="flowStarted ? 'dispensing-margin-alt' : 'dispensing-margin'" *ngIf="!highLevel">
+                <!-- Flow -->
+                <div class="col text-center">
+                  <div class="mx-auto dispense-box" [ngClass]="{'no-padding': flowStarted}">
+                    <p class="connection-text no-cursor noselect no-cursor noselect" *ngIf="!showFlowAcc"
+                      style="text-transform: none !important;">
+                      Make neccessary connection with your container.
+                    </p>
+                    <span class="dispense-text no-cursor noselect" *ngIf="showFlowAcc">{{ flowAcc }}</span>
+                    <div class="col text-center">
+                      <span class="fiveInchScreenSmall sub-text no-cursor noselect">Units: {{ config?.unitName }}</span>
+                      <p class="connection-text press-hidden-text no-cursor noselect"
+                        [style.display]="flowStarted ? 'block' : 'none'" style="text-transform: none !important">
+                        Press "Stop" once to pause.<br>
+                        Press "Stop" twice to end.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- No High Level -->
+              <div class="row justify-content-center" style="margin-top: 1rem;" *ngIf="!highLevel">
+                <!-- No High Level -->
+                <div *ngIf="config?.flowRateUsed" class="col text-center">
+                  <span class="fiveInchScreenSmall">{{ flowRate | number: "0.0-0" }} {{ config?.unitNamePerMin }}</span>
+                </div>
+                <div *ngIf="config?.flowPHused" class="col text-center">
+                  <span class="fiveInchScreenSmall">{{ flowPH }} pH</span>
+                </div>
+              </div>
+              <!-- High Level Message -->
+              <div class="row justify-content-center" style="margin-top: 30px;" *ngIf="highLevel">
+                <div class="col text-center" style="margin-top: 20px;">
+                  <span class="fiveInchScreenRegular">High Level Detected</span>
+                  <br />
+                  <span class="fiveInchScreenRegular">Valve Closed</span>
+                  <br />
+                  <span class="fiveInchScreenRegular">Please Wait...</span>
+                </div>
+              </div>
+            </div>
+            <!-- Flow Meter Not Used -->
+            <div *ngIf="!config?.flowMeterUsed">
+              <!-- Valve Status -->
+              <div class="row justify-content-center" *ngIf="!highLevel" style="margin-top: 80px;">
+                <!-- Valve Status -->
+                <div class="col text-center">
+                  <div>
+                    <span class="fiveInchScreenValveStatus" *ngIf="flowStarted">Valve Open</span>
+                    <span class="fiveInchScreenValveStatus" *ngIf="!flowStarted">Valve Closed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Logout, Stop, Pause, Start -->
+            <div class="fixed-bottom nav-buttons" style="margin-bottom: 0.5rem;">
+              <!-- Stop button - shown when flow hasn't started -->
+              <div class="col-4 text-center" *ngIf="!flowStarted">
+                <div>
+                  <button
+                    class="fiveInchScreenFooterButtons text-white logoutButton dispense-btns no-cursor noselect"
+                    rounded="large" size="large" [disabled]="loading">
+                    Stop
+                  </button>
+                </div>
+              </div>
+              <!-- Stop Button - shown when flow has started -->
+              <div class="col-4 text-center" *ngIf="flowStarted">
+                <div>
+                  <button
+                    class="fiveInchScreenFooterButtons text-white logoutButton stopButton dispense-btns no-cursor noselect"
+                    rounded="large" size="large" [disabled]="loading">
+                    {{ flowPaused ? 'Stop' : 'Pause' }}
+                  </button>
+                </div>
+              </div>
+              <!-- Stop -->
+              <!-- <div class="col-4 text-center" *ngIf="flowStarted">
+                <button (click)="stopDispensing();"
+                  class="fiveInchScreenFooterButtons text-white logoutButton dispense-btns no-cursor noselect"
+                  rounded="large" size="large" [disabled]="loading">
+                  Stop
+                </button>
+              </div> -->
+              <!-- Pause -->
+              <div class="col-4 text-center" *ngIf="flowStarted && !flowPaused">
+                <button
+                  class="fiveInchScreenFooterButtons text-white submitButton dispense-btns no-cursor noselect"
+                  rounded="large" size="large" [disabled]="loading">
+                  Start
+                </button>
+              </div>
+              <!-- Start -->
+              <div class="col-4 text-center" *ngIf="!flowStarted">
+                <div>
+                  <button
+                    class="fiveInchScreenFooterButtons text-white submitButton dispense-btns no-cursor noselect"
+                    rounded="large" size="large" [disabled]="loading">
+                    Start
+                  </button>
+                </div>
+              </div>
+              <!-- Restart -->
+              <div class="col-4 text-center" *ngIf="flowStarted && flowPaused">
+                <button
+                  class="fiveInchScreenFooterButtons text-white submitButton dispense-btns no-cursor noselect"
+                  rounded="large" size="large" [disabled]="loading">
+                  Start
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 10" Screen -->
+      <div *ngIf="config?.tenInchScreenUsed">
+        <div *ngIf="config?.keypadUsed">
+          <div class="container-fluid">
+            <!-- Header -->
+            <div class="row justify-content-center">
+              <div class="col text-center portalogicBlue">
+                <span class="tenInchScreenBold">{{ title }}</span>
+              </div>
+            </div>
+            <!-- No Flow Meter -->
+            <div class="row justify-content-center no-cursor noselect" *ngIf="!config?.flowMeterUsed"
+              style="margin-top: 30px;">
+              <div *ngIf="!highLevel" class="col-4 text-center" style="margin-top: 180px;">
+                <span class="tenInchScreenSmall">Units: {{ config?.unitName }}</span>
+              </div>
+              <div *ngIf="!highLevel && config?.flowPHused no-cursor noselect" class="col-4 text-center">
+                <span class="tenInchScreenSmall">{{ flowPH }} pH</span>
+              </div>
+              <!-- High Level -->
+              <div *ngIf="highLevel" class="col text-center no-cursor noselect" style="margin-top: 85px;">
+                <span class="tenInchScreenRegular">High Level Detected</span>
+                <br />
+                <span class="tenInchScreenRegular">Valve Closed</span>
+                <br />
+                <span class="tenInchScreenRegular">Please Wait</span>
+              </div>
+            </div>
+            <!-- Flow Accumulation -->
+            <div class="row justify-content-center" *ngIf="config?.flowMeterUsed && !highLevel"
+              style="margin-top: 30px;">
+              <!-- Flow -->
+              <div class="col text-center">
+                <div>
+                  <span class="tenInchScreenFlowAcc">{{ flowAcc }}</span>
+                </div>
+              </div>
+            </div>
+            <!-- No High Level -->
+            <div class="row justify-content-center" style="margin-top: 0px;"
+              *ngIf="config?.flowMeterUsed && !highLevel">
+              <!-- No High Level -->
+              <div class="col text-center">
+                <span class="tenInchScreenSmall">Units: {{ config?.unitName }}</span>
+              </div>
+              <div *ngIf="config?.flowRateUsed" class="col text-center">
+                <span class="tenInchScreenSmall">{{ flowRate | number: "0.0-0" }} {{ config?.unitNamePerMin }}</span>
+              </div>
+              <div *ngIf="config?.flowPHused" class="col text-center">
+                <span class="tenInchScreenSmall">{{ flowPH }} pH</span>
+              </div>
+            </div>
+            <!-- High Level Message -->
+            <div class="row justify-content-center" style="margin-top: 30px;"
+              *ngIf="config?.flowMeterUsed && highLevel">
+              <div class="col text-center" style="margin-top: 20px;">
+                <span class="tenInchScreenRegular">High Level Detected</span>
+                <br />
+                <span class="tenInchScreenRegular">Valve Closed</span>
+                <br />
+                <span class="tenInchScreenRegular">Please Wait...</span>
+              </div>
+            </div>
+          </div>
+          <!-- Footer -->
+          <footer class="fixed-bottom">
+            <div class="container-fluid">
+              <div class="row justify-content-center mb-3">
+                <div *ngIf="!flowStarted" class="col text-center">
+                  <span class="tenInchScreenSmall">press </span>
+                  <img src="assets/Start_button.png" class="tenInchScreenKeypadButton" />
+                  <span class="tenInchScreenSmall"> to
+                    open the valve</span>
+                </div>
+                <div *ngIf="flowStarted" class="col text-center">
+                  <span class="tenInchScreenSmall">press </span>
+                  <img src="assets/Stop_button.png" class="tenInchScreenKeypadButton" />
+                  <span class="tenInchScreenSmall"> to
+                    end the transaction</span>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </div>
+        <div *ngIf="!config?.keypadUsed">
+          <div class="container-fluid">
+            <!-- Header -->
+            <div class="row justify-content-center">
+              <div class="col text-center portalogicBlue">
+                <span class="tenInchScreenBold">{{ title }}</span>
+              </div>
+            </div>
+            <!-- Flow Accumulation -->
+            <div class="row justify-content-center" style="margin-top: 40px;">
+              <!-- Flow -->
+              <div class="col text-center">
+                <div *ngIf="!highLevel">
+                  <span class="tenInchScreenFlowAcc">{{ flowAcc }}</span>
+                </div>
+              </div>
+            </div>
+            <!-- Units, Flow Rate, pH -->
+            <div class="row justify-content-center" style="margin-top: 30px;">
+              <!-- No High Level -->
+              <div *ngIf="!highLevel" class="col text-center">
+                <span class="tenInchScreenSmall">Units: {{ config?.unitName }}</span>
+              </div>
+              <div *ngIf="!highLevel && config?.flowRateUsed" class="col text-center">
+                <span class="tenInchScreenSmall">{{ flowRate | number: "0.0-0" }} {{ config?.unitNamePerMin }}</span>
+              </div>
+              <div *ngIf="!highLevel && config?.flowPHused" class="col text-center">
+                <span class="tenInchScreenSmall">{{ flowPH }} pH</span>
+              </div>
+              <!-- High Level -->
+              <div *ngIf="highLevel" class="col text-center" style="margin-top: 40px;">
+                <span class="tenInchScreenRegular">High Level Detected</span>
+                <br />
+                <span class="tenInchScreenRegular">Valve Closed</span>
+                <br />
+                <span class="tenInchScreenRegular">Please Wait</span>
+              </div>
+            </div>
+            <!-- Logout, Stop, Pause, Start -->
+            <div class="row fixed-bottom justify-content-center" style="margin-bottom: 30px;">
+              <!-- Logout -->
+              <div class="col-4 text-center" *ngIf="!flowStarted">
+                <button kendoButton
+                  class="tenInchScreenFooterButtons text-white logoutButton no-cursor noselect" rounded="large"
+                  size="large" fillMode="outline" [disabled]="loading">
+                  <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+                  Logout
+                </button>
+              </div>
+              <!-- Stop -->
+              <div class="col-4 text-center" *ngIf="flowStarted">
+                <button kendoButton
+                  class="tenInchScreenFooterButtons text-white logoutButton no-cursor noselect" rounded="large"
+                  size="large" fillMode="outline" [disabled]="loading">
+                  <fa-icon [icon]="faStop" style="margin-right: 10px;"></fa-icon>
+                  Stop
+                </button>
+              </div>
+              <!-- Pause -->
+              <div class="col-4 text-center" *ngIf="flowStarted && !flowPaused">
+                <button kendoButton
+                  class="tenInchScreenFooterButtons text-white backButton no-cursor noselect" rounded="large"
+                  size="large" fillMode="outline" [disabled]="loading">
+                  <fa-icon [icon]="faPause" style="margin-right: 10px;"></fa-icon>
+                  Pause
+                </button>
+              </div>
+              <!-- Start -->
+              <div class="col-4 text-center" *ngIf="!flowStarted">
+                <button kendoButton
+                  class="tenInchScreenFooterButtons text-white submitButton no-cursor noselect" rounded="large"
+                  size="large" fillMode="outline" [disabled]="loading">
+                  <fa-icon [icon]="faPlay" style="margin-right: 10px;"></fa-icon>
+                  Start
+                </button>
+              </div>
+              <!-- Restart -->
+              <div class="col-4 text-center" *ngIf="flowStarted && flowPaused">
+                <button kendoButton
+                  class="tenInchScreenFooterButtons text-white submitButton no-cursor noselect" rounded="large"
+                  size="large" fillMode="outline" [disabled]="loading">
+                  <fa-icon [icon]="faPlay" style="margin-right: 10px;"></fa-icon>
+                  Restart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

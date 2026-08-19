@@ -1,0 +1,205 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Header -->
+      <div class="row justify-content-center">
+        <div class="col text-center portalogicBlue">
+          <span class="fiveInchScreenBold no-cursor noselect">SELECT PRODUCT</span>
+        </div>
+      </div>
+      <!-- input -->
+      <div class="row justify-content-center" style="margin-top: 50px;">
+        <!-- Product Type -->
+        <div class="col text-center">
+          <kendo-dropdownlist #productTypeChild [defaultItem]="productTypeDefaultItem" [data]="productTypeData"
+            [textField]="'Description'" [valueField]="'ProductTypeID'" [(ngModel)]="ProductTypeID"
+            class="productTypeFiveInchScreen no-cursor noselect" valuePrimitive="true" readonly="true">
+          </kendo-dropdownlist>
+        </div>
+      </div>
+      <!-- then press enter -->
+      <div class="row justify-content-center" style="margin-top: 30px;">
+        <div class="col text-center">
+          <span class="fiveInchScreenRegular">then press
+          </span>
+          <img src="assets/Enter_button.png" class="fiveInchScreenKeypadButtonLarge" />
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="fixed-bottom">
+      <div class="container-fluid">
+        <div class="row justify-content-center mb-3">
+          <div class="col text-center">
+            <span class="fiveInchScreenSmall">
+              use
+              <fa-icon [icon]="faArrowDown"></fa-icon>
+              and
+              <fa-icon [icon]="faArrowUp"></fa-icon>
+              to select
+            </span>
+          </div>
+        </div>
+        <div class="row justify-content-center mb-3">
+          <div class="col text-center">
+            <span class="fiveInchScreenSmall">press </span>
+            <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButton" />
+            <span class="fiveInchScreenSmall"> to
+              logout</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div *ngIf="staticProductTypesUsed">
+      <div class="container-fluid">
+        <!-- Header -->
+        <div class="row justify-content-center">
+          <div class="col text-center portalogicBlue">
+            <span class="tenInchScreenBold" *ngIf="!spanishSelected">
+              <!-- SELECT PRODUCT TYPE -->
+              SELECT WATER TEMPERATURE
+            </span>
+            <span class="tenInchScreenBoldSmall" *ngIf="spanishSelected">
+              SELECCIONE LA TEMPERATURA DEL AGUA
+            </span>
+          </div>
+        </div>
+        <!-- Product Type -->
+        <div *ngIf="stationID < 4">
+          <div class="row justify-content-center">
+            <div class="col text-center" style="margin-top: 160px;">
+              <!-- Cold Water -->
+              <div class="mx-auto productTypeTenInchSelection tenInchScreenRegular" (click)="productTypeOneClick();">
+                <fa-icon [icon]="faTemperatureFrigid" style="margin-right: 10px;"></fa-icon>
+                <span *ngIf="!spanishSelected">
+                  Cold Water
+                </span>
+                <span *ngIf="spanishSelected">
+                  Agua Fría
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="stationID > 3">
+          <!-- 120 F -->
+          <div class="row justify-content-center">
+            <div class="col text-center" style="margin-top: 30px;">
+              <div class="mx-auto productTypeTenInchSelection tenInchScreenRegular" (click)="productTypeTwoClick();">
+                <fa-icon [icon]="faThermometerHalf" style="margin-right: 10px;"></fa-icon>
+                120 °F
+              </div>
+            </div>
+          </div>
+          <!-- 140 F -->
+          <div class="row justify-content-center">
+            <div class="col text-center" style="margin-top: 50px;">
+              <div class="mx-auto productTypeTenInchSelection tenInchScreenRegular" (click)="productTypeThreeClick();">
+                <fa-icon [icon]="faThermometerFull" style="margin-right: 10px;"></fa-icon>
+                140 °F*
+              </div>
+            </div>
+          </div>
+          <!-- Note -->
+          <div class="row justify-content-center">
+            <div class="col text-center" style="margin-top: 30px;">
+              <span class="tenInchScreenSmaller bg-warning" *ngIf="!spanishSelected">
+                *USERS MUST CALL AHEAD FOR 140 °F TEMPERATURE
+                SELECTION
+              </span>
+              <span class="tenInchScreenSmaller bg-warning" *ngIf="spanishSelected">
+                *USARIOS DEBEN LLAMAR CON ANTICIPACIÓN
+                <br />
+                PARA SELECCIONAR 140 °F
+              </span>
+            </div>
+          </div>
+        </div>
+        <!-- Logout, Back -->
+        <div class="row fixed-bottom justify-content-center" style="margin-bottom: 30px;">
+          <!-- Logout -->
+          <div class="col-4 text-center">
+            <button kendoButton (click)="logout();" class="tenInchScreenFooterButtons text-danger">
+              <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+              <span *ngIf="!spanishSelected">
+                Logout
+              </span>
+              <span *ngIf="spanishSelected">
+                Desconectar
+              </span>
+            </button>
+          </div>
+          <!-- Back -->
+          <div class="col-4 text-center">
+            <button kendoButton (click)="back();" class="tenInchScreenFooterButtons text-info">
+              <fa-icon [icon]="faArrowLeft" style="margin-right: 10px;"></fa-icon>
+              <span *ngIf="!spanishSelected">
+                Back
+              </span>
+              <span *ngIf="spanishSelected">
+                Espalda
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!staticProductTypesUsed">
+      <div class="container-fluid">
+        <!-- Header -->
+        <div class="row justify-content-center">
+          <div class="col text-center portalogicBlue">
+            <span class="tenInchScreenBold">SELECT PRODUCT
+              TYPE</span>
+          </div>
+        </div>
+        <!-- input -->
+        <div class="row justify-content-center" style="margin-top: 50px;">
+          <!-- Product Type -->
+          <div class="col text-center">
+            <kendo-dropdownlist #productTypeChild [defaultItem]="productTypeDefaultItem" [data]="productTypeData"
+              [textField]="'Description'" [valueField]="'ProductTypeID'" [(ngModel)]="ProductTypeID"
+              class="productTypeTenInchScreen" valuePrimitive="true" readonly="true">
+            </kendo-dropdownlist>
+          </div>
+        </div>
+        <!-- then press enter -->
+        <div class="row justify-content-center" style="margin-top: 30px;">
+          <div class="col text-center">
+            <span class="tenInchScreenRegular">then press
+            </span>
+            <img src="assets/Enter_button.png" class="tenInchScreenKeypadButtonLarge" />
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <footer class="fixed-bottom">
+        <div class="container-fluid">
+          <div class="row justify-content-center mb-3">
+            <div class="col text-center">
+              <span class="tenInchScreenSmall">
+                use
+                <fa-icon [icon]="faArrowDown"></fa-icon>
+                and
+                <fa-icon [icon]="faArrowUp"></fa-icon>
+                to select
+              </span>
+            </div>
+          </div>
+          <div class="row justify-content-center mb-3">
+            <div class="col text-center">
+              <span class="tenInchScreenSmall">press </span>
+              <img src="assets/Stop_button.png" class="tenInchScreenKeypadButton" />
+              <span class="tenInchScreenSmall"> to
+                logout</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</main>

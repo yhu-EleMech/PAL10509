@@ -1,0 +1,1 @@
+insert into StationConfig(ID, Description, Val) values(67, "paymentScreenUsed", false);

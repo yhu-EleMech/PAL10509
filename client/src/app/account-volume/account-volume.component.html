@@ -1,0 +1,237 @@
+<main>
+  <section class="homeBackground">
+    <div class="">
+      <div class="hero-one backgroundBlur">
+        <!-- 5" Screen -->
+        <div *ngIf="config?.fiveInchScreenUsed">
+          <div *ngIf="config?.keypadUsed">
+            <div class="container-fluid">
+              <!-- Header -->
+              <div class="row justify-content-center">
+                <div class="col text-center portalogicBlue">
+                  <span class="fiveInchScreenBold no-cursor noselect">ACCOUNT
+                    VOLUME</span>
+                </div>
+              </div>
+              <div class="row justify-content-center" style="margin-top: 20px;">
+                <!-- Capacity Balance -->
+                <div class="col text-center">
+                  <kendo-numerictextbox [value]="config?.trucksUsed ? capacityBalance : accountBalance"
+                    [spinners]="false" [readonly]="true" [format]="capacityBalanceFormat"
+                    class="capacityBalanceFiveInchScreen">
+                  </kendo-numerictextbox>
+                </div>
+              </div>
+              <div class="row justify-content-center" style="margin-top: 30px;">
+                <div class="col text-center">
+                  <span class="fiveInchScreenRegular">press </span>
+                  <img src="assets/Enter_button.png" class="fiveInchScreenKeypadButtonLarge" />
+                  <span class="fiveInchScreenRegular"> to
+                    accept</span>
+                </div>
+              </div>
+            </div>
+            <!-- Footer -->
+            <footer class="fixed-bottom">
+              <div class="container-fluid">
+                <div class="row justify-content-center mb-3">
+                  <div class="col text-center">
+                    <span class="fiveInchScreenSmall">press </span>
+                    <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButton" />
+                    <span class="fiveInchScreenSmall"> to
+                      logout</span>
+                  </div>
+                </div>
+              </div>
+            </footer>
+          </div>
+          <div class="split-screen">
+            <div class="left-side left-width">
+              <div class="row">
+                <div *ngIf="!config?.keypadUsed">
+                  <div class="container-fluid">
+                    <div class="left-side center-side center-items" style="flex-direction: column !important;">
+                      <!-- Header -->
+                      <div class="row justify-content-center">
+                        <div class="col text-center main-text">
+                          <span class="fiveInchScreenBold no-cursor noselect">ACCOUNT
+                            VOLUME</span>
+                        </div>
+                      </div>
+                      <div class="left-side center-items"
+                        style="flex-direction: column !important; justify-content: space-evenly !important;">
+                        <!-- Capacity Balance -->
+                        <div class="row justify-content-center" style="margin-top: 10px;">
+                          <div class="col text-center">
+                            <kendo-numerictextbox [value]="config?.trucksUsed ? capacityBalance : accountBalance"
+                              [spinners]="false" [readonly]="true" [format]="capacityBalanceFormat"
+                              class="capacityBalanceFiveInchScreen input-box-volume">
+                            </kendo-numerictextbox>
+                          </div>
+                        </div>
+                        <!-- Logout, Back, Submit -->
+                        <div class="row nav-buttons left-stack">
+                          <!-- Logout and Enter side by side -->
+                          <div class="col-12 text-center">
+                            <div class="half-width">
+                              <button (click)="logout();"
+                                class="fiveInchScreenFooterButtons text-white logoutButton no-cursor noselect"
+                                rounded="large" size="large" disabled>
+                                STOP
+                              </button>
+                            </div>
+                            <div class="half-width">
+                              <button (click)="submit();"
+                                class="fiveInchScreenFooterButtons text-white submitButton no-cursor noselect"
+                                rounded="large" size="large" disabled>
+                                ENTER
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="right-side center-items"
+              style="padding-right: 2rem !important; align-items: flex-start !important;">
+              <div class="right-stack" style="gap: 4rem;">
+                <!-- Portapay Text -->
+                <div class="justify-content-center" style="margin-top: 12px;">
+                  <div class="col text-center">
+                    <span class="fiveInchScreenRegular main-text no-cursor noselect">Replenish your balance at
+                      Portapay.com</span>
+                  </div>
+                </div>
+                <!-- Portapay QR Code -->
+                <div class="row justify-content-center" style="margin-top: 20px;">
+                  <div class="col text-center">
+                    <img src="assets/qr-code-portapay-com.png" height="250" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 10" Screen -->
+        <div *ngIf="config?.tenInchScreenUsed">
+          <div *ngIf="config?.showSpanishTextUsed">
+            <div class="container-fluid">
+              <!-- Header -->
+              <div class="row justify-content-center">
+                <div class="col text-center portalogicBlue">
+                  <span class="tenInchScreenBold">
+                    <span *ngIf="!spanishSelected">
+                      ACCOUNT VOLUME
+                    </span>
+                    <span *ngIf="spanishSelected">
+                      VOLUMEN DE CUENTA
+                    </span>
+                  </span>
+                </div>
+              </div>
+              <!-- Capacity Balance -->
+              <div class="row justify-content-center" style="margin-top: 180px;">
+                <div class="col text-center">
+                  <kendo-numerictextbox [value]="config?.trucksUsed ? capacityBalance : accountBalance"
+                    [spinners]="false" [readonly]="true" [format]="capacityBalanceFormat"
+                    class="capacityBalanceTenInchScreen">
+                  </kendo-numerictextbox>
+                </div>
+              </div>
+              <!-- Logout, Back, OK -->
+              <div class="row fixed-bottom justify-content-center" style="margin-bottom: 30px;">
+                <!-- Logout -->
+                <div class="col-4 text-center">
+                  <button kendoButton (click)="logout();" class="tenInchScreenFooterButtons text-danger">
+                    <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+                    <span *ngIf="!spanishSelected">
+                      Logout
+                    </span>
+                    <span *ngIf="spanishSelected">
+                      Desconectar
+                    </span>
+                  </button>
+                </div>
+                <!-- Back -->
+                <div class="col-4 text-center">
+                  <button kendoButton (click)="back();" class="tenInchScreenFooterButtons text-info">
+                    <fa-icon [icon]="faArrowLeft" style="margin-right: 10px;"></fa-icon>
+                    <span *ngIf="!spanishSelected">
+                      Back
+                    </span>
+                    <span *ngIf="spanishSelected">
+                      Espalda
+                    </span>
+                  </button>
+                </div>
+                <!-- Submit -->
+                <div class="col-4 text-center">
+                  <button kendoButton (click)="submit();" class="tenInchScreenFooterButtons text-success">
+                    <fa-icon [icon]="faCheck" style="margin-right: 10px;"></fa-icon>
+                    <span *ngIf="!spanishSelected">
+                      OK
+                    </span>
+                    <span *ngIf="spanishSelected">
+                      SÍ
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="!config?.showSpanishTextUsed">
+            <div class="container-fluid">
+              <!-- Header -->
+              <div class="row justify-content-center">
+                <div class="col text-center portalogicBlue">
+                  <span class="tenInchScreenBold">
+                    ACCOUNT VOLUME
+                  </span>
+                </div>
+              </div>
+              <!-- Capacity Balance -->
+              <div class="row justify-content-center" style="margin-top: 180px;">
+                <div class="col text-center">
+                  <kendo-numerictextbox [value]="config?.trucksUsed ? capacityBalance : accountBalance"
+                    [spinners]="false" [readonly]="true" [format]="capacityBalanceFormat"
+                    class="capacityBalanceTenInchScreen">
+                  </kendo-numerictextbox>
+                </div>
+              </div>
+              <!-- Logout, Back, Submit -->
+              <div class="row fixed-bottom justify-content-center" style="margin-bottom: 30px;">
+                <!-- Logout -->
+                <div class="col-4 text-center">
+                  <button kendoButton (click)="logout();" class="tenInchScreenFooterButtons text-white logoutButton"
+                    rounded="large" size="large" fillMode="outline">
+                    <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+                    Logout
+                  </button>
+                </div>
+                <!-- Back -->
+                <!-- <div class="col-4 text-center">
+            <button kendoButton (click)="back();" class="tenInchScreenFooterButtons text-white backButton" rounded="large"
+              size="large">
+              <fa-icon [icon]="faArrowLeft" style="margin-right: 10px;"></fa-icon>
+              Back
+            </button>
+          </div> -->
+                <!-- Proceed -->
+                <div class="col-4 text-center">
+                  <button kendoButton (click)="submit();" class="tenInchScreenFooterButtons text-white submitButton"
+                    rounded="large" size="large" fillMode="outline">
+                    <fa-icon [icon]="faCheck" style="margin-right: 10px;"></fa-icon>
+                    Proceed
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

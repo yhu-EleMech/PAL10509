@@ -1,0 +1,24 @@
+#
+#
+# nano /var/spool/cron/crontabs/root
+#
+# m h  dom mon dow   command
+#
+################################### Portalogic ###################################
+# close or open station
+* * * * * python3 /home/elemech/Documents/pal/crontab/stationschedule.py
+# backup database weekly
+0 0 * * 0 /home/elemech/Documents/pal/crontab/backup_database.sh
+# general logging
+* * * * * /home/elemech/Documents/pal/crontab/logging.sh
+# remove old files
+0 0 * * * /home/elemech/Documents/pal/crontab/remove_old_files.sh
+# feed watchdog
+#@reboot /home/elemech/Documents/pal/crontab/watchdog.sh
+# delete from BlackList
+#* * * * * python3 /home/elemech/Documents/pal/crontab/black_list/black_list.py
+# openvpn
+@reboot /home/elemech/Documents/pal/crontab/vpn_start.sh
+################################### Other ###################################
+# Linux Kiosk Admin
+@reboot pm2 start /home/elemech/Documents/admin/pm2.json

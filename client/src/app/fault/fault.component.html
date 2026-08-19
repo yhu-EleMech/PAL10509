@@ -1,0 +1,62 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Top Logo -->
+      <div class="row justify-content-center" style="margin-top: 10px;">
+        <div class="col text-center">
+          <img src="assets/Portalogic_Logo_2_Color_RGB_250x44.png" />
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="row justify-content-center" style="margin-top: 50px;">
+        <div class="col text-center">
+          <span class="fiveInchScreenRegular">Please contact the office</span>
+        </div>
+      </div>
+      <div class="row justify-content-center" style="margin-top: 10px;">
+        <div class="col text-center">
+          <span class="fiveInchScreenBold">STATION FAULT:</span>
+        </div>
+      </div>
+      <div class="row justify-content-center" style="margin-top: 10px;">
+        <!-- Fault -->
+        <div class="col text-center">
+          <ul style="list-style-type:none">
+            <li class="fiveInchScreenSmall" *ngFor="let fault of faults">{{ fault }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Top Logo -->
+      <div class="row justify-content-center" style="margin-top: 20px;">
+        <div class="col text-center">
+          <img src="assets/Portalogic_Logo_2_Color_RGB_475x84.png" (dblclick)="adminLogin();" />
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="row justify-content-center" style="margin-top: 100px;">
+        <div class="col text-center">
+          <span class="tenInchScreenRegular">Please contact the office</span>
+        </div>
+      </div>
+      <div class="row justify-content-center" style="margin-top: 20px;">
+        <div class="col text-center">
+          <span class="tenInchScreenBold">STATION FAULT:</span>
+        </div>
+      </div>
+      <div class="row justify-content-center" style="margin-top: 20px;">
+        <!-- Fault -->
+        <div class="col text-center">
+          <ul style="list-style-type:none">
+            <li class="tenInchScreenSmall" *ngFor="let fault of faults">{{ fault }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

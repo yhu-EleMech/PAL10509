@@ -1,0 +1,27 @@
+.manifestFiveInchScreen {
+  width: 300px;
+
+  input {
+    width: 300px;
+    font-size: 36pt;
+    text-align: center;
+  }
+}
+
+.manifestTenInchScreen {
+  width: 500px;
+
+  input {
+    width: 500px;
+    font-size: 50pt;
+    text-align: center;
+  }
+}
+
+.buttonsTenInchScreen {
+  font-size: 14pt;
+}
+
+.oddRow {
+  background-color: rgb(218, 218, 218);
+}

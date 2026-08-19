@@ -1,0 +1,22 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+    <div class="container-fluid">
+      <div class="row justify-content-center" style="margin-top: 170px;">
+        <div class="col text-center">
+          <span class="fiveInchScreenPleaseWait portalogicBlue">PLEASE WAIT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div class="container-fluid">
+      <div class="row justify-content-center" style="margin-top: 200px;">
+        <div class="col text-center">
+          <span class="tenInchScreenPleaseWait portalogicBlue">PLEASE WAIT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

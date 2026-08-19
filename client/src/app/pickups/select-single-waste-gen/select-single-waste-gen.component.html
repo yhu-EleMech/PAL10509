@@ -1,0 +1,73 @@
+<main>
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div *ngIf="config?.keypadUsed">
+      <div class="container-fluid">
+        <!-- Header -->
+        <div class="row justify-content-center">
+          <div class="col text-center portalogicBlue">
+            <span class="tenInchScreenBold">SELECT WASTE
+              STREAM</span>
+          </div>
+        </div>
+        <!-- input -->
+        <div class="row justify-content-center" style="margin-top: 30px;">
+          <!-- Waste Generator -->
+          <div class="col text-center">
+            <kendo-dropdownlist #selectWasteGenChild [defaultItem]="selectWasteGenDefaultItem"
+              [data]="selectWasteGenData" [textField]="'wgname'" [valueField]="'wgnumber'" [(ngModel)]="wgnumber"
+              valuePrimitive="true" class="selectWasteGenTenInchScreen">
+            </kendo-dropdownlist>
+          </div>
+        </div>
+        <!-- Waste Generator Address -->
+        <div class="row justify-content-center" style="margin-top: 30px;">
+          <div class="col text-center">
+            <span class="tenInchScreenSmall">
+              {{ selectedWasteGen.Address }}
+            </span>
+          </div>
+        </div>
+        <!-- Waste Generator City, State ZIP -->
+        <div class="row justify-content-center">
+          <div class="col text-center">
+            <span class="tenInchScreenSmall">
+              {{ selectedWasteGen.City }}, {{ selectedWasteGen.State }} {{ selectedWasteGen.Zip }}
+            </span>
+          </div>
+        </div>
+        <!-- then press enter -->
+        <div class="row justify-content-center" style="margin-top: 30px;">
+          <div class="col text-center">
+            <span class="tenInchScreenRegular">then press
+            </span>
+            <img src="assets/Enter_button.png" class="tenInchScreenKeypadButtonLarge" />
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <footer class="fixed-bottom">
+        <div class="container-fluid">
+          <div class="row justify-content-center mb-3">
+            <div class="col text-center">
+              <span class="tenInchScreenSmall">
+                use
+                <fa-icon [icon]="faArrowDown"></fa-icon>
+                and
+                <fa-icon [icon]="faArrowUp"></fa-icon>
+                to select
+              </span>
+            </div>
+          </div>
+          <div class="row justify-content-center mb-3">
+            <div class="col text-center">
+              <span class="tenInchScreenSmall">press </span>
+              <img src="assets/Stop_button.png" class="tenInchScreenKeypadButton" />
+              <span class="tenInchScreenSmall"> to
+                logout</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</main>

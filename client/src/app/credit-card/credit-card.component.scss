@@ -1,0 +1,16 @@
+.insert-card-arrow {
+    display: block; 
+    margin: 10px auto 0; 
+    transform: rotate(90deg); 
+    width: 20rem; 
+    height: auto; 
+    fill: white; 
+    stroke: black;
+    stroke-width: 2;
+}
+
+.insert-card-arrow path {
+    fill: white;
+    stroke: black;
+    stroke-width: 2;
+}

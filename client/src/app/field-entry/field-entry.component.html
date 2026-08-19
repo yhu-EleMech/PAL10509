@@ -1,0 +1,156 @@
+<main>
+  <section class="secondaryBackground">
+    <div class="">
+      <div class="hero-one">
+        <!-- 5" Screen -->
+        <div *ngIf="config?.fiveInchScreenUsed">
+          <div *ngIf="config?.keypadUsed">
+            <div class="container-fluid">
+              <!-- Header -->
+              <div class="row justify-content-center">
+                <div class="col text-center text-white">
+                  <span class="fiveInchScreenBold">{{ userFieldTitle }}
+                  </span>
+                </div>
+              </div>
+              <!-- Input -->
+              <div class="row justify-content-center" style="margin-top: 20px;">
+                <div class="col text-center">
+                  <kendo-maskedtextbox #kbValueChild [value]="kbValue" class="fieldEntryFiveInchScreenKbValue"
+                    (focus)="kbValueFocus()">
+                  </kendo-maskedtextbox>
+                </div>
+              </div>
+              <!-- Keyboard -->
+              <div class="row justify-content-center" style="margin-top: 30px;">
+                <!-- Keyboard -->
+                <div class="col text-center">
+                  <div class="simple-keyboard"></div>
+                </div>
+              </div>
+            </div>
+            <!-- Footer -->
+            <footer class="fixed-bottom">
+              <div class="container-fluid">
+                <div class="row justify-confivet-center mb-3">
+                  <!-- Enter -->
+                  <div class="col text-center">
+                    <span class="fiveInchScreenSmall">press </span>
+                    <img src="assets/Enter_button.png" class="fiveInchScreenKeypadButtonSmall" />
+                    <span class="fiveInchScreenSmall"> to accept</span>
+                  </div>
+                  <!-- Stop -->
+                  <div class="col text-center">
+                    <span class="fiveInchScreenSmall">press </span>
+                    <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButtonSmall" />
+                    <span class="fiveInchScreenSmall"> to
+                      cancel</span>
+                  </div>
+                </div>
+              </div>
+            </footer>
+          </div>
+          <div *ngIf="!config?.keypadUsed">
+            <div class="container-fluid">
+              <!-- Header -->
+              <div class="row justify-content-center">
+                <div class="col text-center text-white">
+                  <span class="fiveInchScreenBold">{{ userFieldTitle }}
+                  </span>
+                </div>
+              </div>
+              <!-- Input -->
+              <div class="row justify-content-center" style="margin-top: 10px;">
+                <div class="col text-center">
+                  <kendo-maskedtextbox #kbValueChild [value]="kbValue" class="fieldEntryFiveInchScreenKbValue"
+                    (focus)="kbValueFocus()">
+                  </kendo-maskedtextbox>
+                </div>
+              </div>
+              <!-- Keyboard -->
+              <div class="row justify-content-center" style="margin-top: 15px;">
+                <!-- Keyboard -->
+                <div class="col text-center">
+                  <div class="simple-keyboard" style="margin: auto !important; padding-right: 9rem;"></div>
+                </div>
+              </div>
+              <!-- Logout, Submit -->
+              <div class="row justify-content-center" style="margin-bottom: 25px; padding-top: 2rem;">
+                <!-- Back -->
+                <div class="col-4 text-center half-width">
+                  <button kendoButton (click)="back();" class="fiveInchScreenFooterButtons text-white backButton"
+                    rounded="large" size="large" fillMode="outline" style="font-size: 2.5rem !important;">
+                    <fa-icon [icon]="faArrowLeft" style="margin-right: 10px;"></fa-icon>
+                    Back
+                  </button>
+                </div>
+                <!-- Submit -->
+                <div class="col-4 text-center half-width">
+                  <button kendoButton (click)="submit();" class="fiveInchScreenFooterButtons text-white submitButton"
+                    rounded="large" size="large" fillMode="outline" style="font-size: 2.5rem !important;">
+                    <fa-icon [icon]="faCheck" style="margin-right: 10px;"></fa-icon>
+                    Submit
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 10" Screen -->
+        <div *ngIf="config?.tenInchScreenUsed">
+          <div class="container-fluid">
+            <!-- Header -->
+            <div class="row justify-content-center">
+              <div class="col text-center portalogicBlue">
+                <span class="tenInchScreenBold">{{ userFieldTitle }}
+                </span>
+              </div>
+            </div>
+            <!-- Input -->
+            <div class="row justify-content-center" style="margin-top: 10px;">
+              <div class="col text-center">
+                <kendo-maskedtextbox #kbValueChild [value]="kbValue" class="fieldEntryTenInchScreenKbValue"
+                  (focus)="kbValueFocus()">
+                </kendo-maskedtextbox>
+              </div>
+            </div>
+            <!-- Keyboard -->
+            <div class="row justify-content-center" style="margin-top: 20px;">
+              <!-- Keyboard -->
+              <div class="col text-center">
+                <div class="simple-keyboard"></div>
+              </div>
+            </div>
+            <!-- Logout, Back, Submit -->
+            <div class="row fixed-bottom justify-content-center" style="margin-bottom: 30px;">
+              <!-- Logout -->
+              <div class="col-4 text-center">
+                <button kendoButton (click)="logout();" class="tenInchScreenFooterButtons text-white logoutButton"
+                  rounded="large" size="large" fillMode="outline">
+                  <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+                  Logout
+                </button>
+              </div>
+              <!-- Back -->
+              <div class="col-4 text-center">
+                <button kendoButton (click)="back();" class="tenInchScreenFooterButtons text-white backButton"
+                  rounded="large" size="large">
+                  <fa-icon [icon]="faArrowLeft" style="margin-right: 10px;"></fa-icon>
+                  Back
+                </button>
+              </div>
+              <!-- Submit -->
+              <div class="col-4 text-center">
+                <button kendoButton (click)="submit();" class="tenInchScreenFooterButtons text-white submitButton"
+                  rounded="large" size="large" fillMode="outline">
+                  <fa-icon [icon]="faCheck" style="margin-right: 10px;"></fa-icon>
+                  Submit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

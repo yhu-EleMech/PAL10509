@@ -1,0 +1,56 @@
+.accessNumberFiveInchScreen {
+  width: 100%;
+  height: 100% !important;
+  text-align: center;
+  border: none;
+  border-bottom: 2px solid #000;
+
+  input {
+    width: 500px;
+    font-size: 48pt !important;
+    text-align: center;
+  }
+}
+
+.accessNumberTenInchScreen {
+  width: 400px;
+
+  input {
+    width: 400px;
+    font-size: 50pt;
+    text-align: center;
+  }
+}
+
+.PINfiveInchScreen {
+  width: 100%;
+  height: 100% !important;
+  //font-size: 32px;
+  text-align: center;
+  border: none;
+  border-bottom: 2px solid #000;
+  input {
+    width: 500px;
+    font-size: 48pt !important;
+    text-align: center;
+  }
+}
+
+
+/***************** Keyboard *****************/
+/* #region */
+
+// 5" screen
+//.simple-keyboard .hg-button {
+//  height: 60px !important;
+//  font-size: 20pt !important;
+//}
+
+// 10" screen
+// .simple-keyboard .hg-button {
+//   height: 80px !important;
+//   font-size: 40pt !important;
+// }
+
+/* #endregion */
+

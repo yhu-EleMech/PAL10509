@@ -1,0 +1,306 @@
+<main>
+  <section class="secondaryBackground">
+    <div class="">
+      <div class="hero-one">
+        <!-- 5" Screen -->
+        <div *ngIf="config?.fiveInchScreenUsed" class="">
+          <div *ngIf="config?.keypadUsed">
+            <div class="container-fluid keypadLayout">
+              <!-- Header -->
+              <div class="row justify-content-center">
+                <div class="col text-center portalogicBlue">
+                  <span class="fiveInchScreenBold">
+                    ENTER ACCESS NUMBER
+                  </span>
+                </div>
+              </div>
+              <!-- Access Number -->
+              <div class="row justify-content-center" style="margin-top: 20px;">
+                <div class="col text-center">
+                  <kendo-maskedtextbox #accessNumberChild [value]="accessNumber" [mask]="accessNumberMask" [prompt]="''"
+                    [maskOnFocus]="false" class="accessNumberFiveInchScreen" (focus)="accessNumberFocus()">
+                  </kendo-maskedtextbox>
+                </div>
+              </div>
+              <!-- Action -->
+              <div class="row justify-content-center" style="margin-top: 30px;">
+                <div class="col text-center">
+                  <span class="fiveInchScreenRegular">then press
+                  </span>
+                  <img src="assets/Enter_button.png" class="fiveInchScreenKeypadButtonLarge" />
+                </div>
+              </div>
+            </div>
+            <!-- Footer -->
+            <footer class="fixed-bottom">
+              <div class="container-fluid keypadLayout">
+                <div class="row justify-content-center mb-3">
+                  <div class="col text-center">
+                    <span class="fiveInchScreenSmall">press </span>
+                    <img src="assets/Clear_button.png" class="fiveInchScreenKeypadButton" />
+                    <!-- <img src="assets/Pause_button.png" class="fiveInchScreenKeypadButton" /> -->
+                    <span class="fiveInchScreenSmall"> to
+                      delete</span>
+                  </div>
+                </div>
+                <div class="row justify-content-center mb-3">
+                  <div class="col text-center">
+                    <span class="fiveInchScreenSmall">press </span>
+                    <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButton" />
+                    <span class="fiveInchScreenSmall"> to
+                      logout</span>
+                  </div>
+                </div>
+              </div>
+            </footer>
+          </div>
+          <div class="split-screen">
+            <div class="left-side">
+              <div class="row">
+                <div *ngIf="!config?.keypadUsed">
+                  <div class="container-fluid keypadLayout">
+                    <!-- Header -->
+                    <div class="row justify-content-center">
+                      <div class="col text-center main-text">
+                        <span class="fiveInchScreenBold instruction-text no-cursor noselect">
+                          Please provide the following
+                        </span>
+                      </div>
+                    </div>
+                    <div class="login-form pad-top-one">
+                      <div class="input-box-title text-white no-cursor noselect">
+                        <span>
+                          Access number
+                        </span>
+                      </div>
+                      <!-- Access Number -->
+                      <div class="row justify-content-center" style="margin-top: 10px;">
+                        <div class="col text-center">
+                          <kendo-maskedtextbox #accessNumberChild [(ngModel)]="kbValue" [mask]="accessNumberMask"
+                            [prompt]="''" [maskOnFocus]="false"
+                            class="accessNumberFiveInchScreen input-box no-cursor noselect" (focus)="onFocus()"
+                            (blur)="onBlur()" (ngModelChange)="checkAccessNumberValidity()">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                      <div class="input-box-title pad-top-one text-white no-cursor noselect">
+                        <span>
+                          PIN number
+                        </span>
+                      </div>
+                      <!-- PIN -->
+                      <div class="row justify-content-center" style="margin-top: 10px;">
+                        <div class="col text-center">
+                          <kendo-maskedtextbox #PINchild [value]="PIN" [prompt]="''" [mask]="PINMask"
+                            [maskOnFocus]="false" [readonly]="isPinReadonly"
+                            class="PINfiveInchScreen input-box no-cursor noselect"
+                            [ngClass]="{ 'readonly-pin': isPinReadonly }">
+                          </kendo-maskedtextbox>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Logout, Submit -->
+                    <div class="row nav-buttons pad-top-two">
+                      <!-- Logout -->
+                      <!-- <div class="col-4 text-center">
+                        <button kendoButton
+                          class="fiveInchScreenFooterButtons text-white logoutButton" rounded="large" size="large"
+                          fillMode="outline">
+                          <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+                          Logout
+                        </button>
+                      </div>-->
+                      <!-- Submit -->
+                      <div class="col-4 text-center">
+                        <button [disabled]="isSubmitDisabled" [ngClass]="{ 'disabled': isSubmitDisabled }"
+                          class="fiveInchScreenFooterButtons text-white submitButton no-cursor noselect" rounded="large"
+                          size="large" style="font-size: 2.5rem;">
+                          Press Enter
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 10" Screen -->
+        <div *ngIf="config?.tenInchScreenUsed">
+          <div *ngIf="config?.keypadUsed">
+            <div class="container-fluid">
+              <!-- Header -->
+              <div class="row justify-content-center">
+                <div class="col text-center portalogicBlue">
+                  <span class="tenInchScreenBold">
+                    ENTER ACCESS NUMBER
+                  </span>
+                </div>
+              </div>
+              <!-- Access Number -->
+              <div class="row justify-content-center" style="margin-top: 20px;">
+                <div class="col text-center">
+                  <kendo-maskedtextbox #accessNumberChild [value]="accessNumber" [mask]="accessNumberMask" [prompt]="''"
+                    [maskOnFocus]="false" class="accessNumberTenInchScreen" (focus)="accessNumberFocus()">
+                  </kendo-maskedtextbox>
+                </div>
+              </div>
+              <!-- Action -->
+              <div class="row justify-content-center" style="margin-top: 30px;">
+                <div class="col text-center">
+                  <span class="tenInchScreenRegular">then press
+                  </span>
+                  <img src="assets/Enter_button.png" class="tenInchScreenKeypadButtonLarge" />
+                </div>
+              </div>
+            </div>
+            <!-- Footer -->
+            <footer class="fixed-bottom">
+              <div class="container-fluid">
+                <div class="row justify-content-center mb-3">
+                  <div class="col text-center">
+                    <span class="tenInchScreenSmall">press </span>
+                    <img src="assets/Clear_button.png" class="tenInchScreenKeypadButton" />
+                    <span class="tenInchScreenSmall"> to
+                      delete</span>
+                  </div>
+                </div>
+                <div class="row justify-content-center mb-3">
+                  <div class="col text-center">
+                    <span class="tenInchScreenSmall">press </span>
+                    <img src="assets/Stop_button.png" class="tenInchScreenKeypadButton" />
+                    <span class="tenInchScreenSmall"> to
+                      logout</span>
+                  </div>
+                </div>
+              </div>
+            </footer>
+          </div>
+          <div *ngIf="!config?.keypadUsed">
+            <div *ngIf="config?.showSpanishTextUsed">
+              <div class="container-fluid">
+                <!-- Header -->
+                <div class="row justify-content-center">
+                  <div class="col text-center portalogicBlue">
+                    <span class="tenInchScreenBold">
+                      <span *ngIf="!spanishSelected">
+                        <!-- ENTER ACCESS NUMBER -->
+                        ENTER COMPANY ID
+                      </span>
+                      <span *ngIf="spanishSelected">
+                        INGRESE ID DE LA EMPRESA
+                      </span>
+                    </span>
+                  </div>
+                </div>
+                <!-- Access Number -->
+                <div class="row justify-content-center" style="margin-top: 20px;">
+                  <div class="col text-center">
+                    <kendo-maskedtextbox #accessNumberChild [value]="accessNumber" [mask]="accessNumberMask"
+                      [prompt]="''" [maskOnFocus]="false" class="accessNumberTenInchScreen" [value]="kbValue"
+                      (focus)="accessNumberFocus()">
+                    </kendo-maskedtextbox>
+                  </div>
+                </div>
+                <!-- Keyboard -->
+                <div class="row justify-content-center" style="margin-top: 30px;">
+                  <!-- Keyboard -->
+                  <div class="col text-center">
+                    <div class="simple-keyboard"></div>
+                  </div>
+                </div>
+                <!-- Logout, Back, Submit -->
+                <div class="row fixed-bottom justify-content-center" style="margin-bottom: 30px;">
+                  <!-- Logout -->
+                  <div class="col-4 text-center">
+                    <button kendoButton class="tenInchScreenFooterButtons text-danger">
+                      <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+                      <span *ngIf="!spanishSelected">
+                        Logout
+                      </span>
+                      <span *ngIf="spanishSelected">
+                        Desconectar
+                      </span>
+                    </button>
+                  </div>
+                  <!-- Back -->
+                  <div class="col-4 text-center">
+                    <button kendoButton class="tenInchScreenFooterButtons text-info">
+                      <fa-icon [icon]="faArrowLeft" style="margin-right: 10px;"></fa-icon>
+                      <span *ngIf="!spanishSelected">
+                        Back
+                      </span>
+                      <span *ngIf="spanishSelected">
+                        Espalda
+                      </span>
+                    </button>
+                  </div>
+                  <!-- Submit -->
+                  <div class="col-4 text-center">
+                    <button kendoButton class="tenInchScreenFooterButtons text-success">
+                      <fa-icon [icon]="faCheck" style="margin-right: 10px;"></fa-icon>
+                      <span *ngIf="!spanishSelected">
+                        Submit
+                      </span>
+                      <span *ngIf="spanishSelected">
+                        Enviar
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="!config?.showSpanishTextUsed">
+              <div class="container-fluid">
+                <!-- Header -->
+                <div class="row justify-content-center">
+                  <div class="col text-center portalogicBlue">
+                    <span class="tenInchScreenBold">
+                      ENTER ACCESS NUMBER
+                    </span>
+                  </div>
+                </div>
+                <!-- Access Number -->
+                <div class="row justify-content-center" style="margin-top: 20px;">
+                  <div class="col text-center">
+                    <kendo-maskedtextbox #accessNumberChild [value]="accessNumber" [mask]="accessNumberMask"
+                      [prompt]="''" [maskOnFocus]="false" class="accessNumberTenInchScreen" [value]="kbValue"
+                      (focus)="accessNumberFocus()">
+                    </kendo-maskedtextbox>
+                  </div>
+                </div>
+                <!-- Keyboard -->
+                <div class="row justify-content-center" style="margin-top: 30px;">
+                  <!-- Keyboard -->
+                  <div class="col text-center">
+                    <div class="simple-keyboard"></div>
+                  </div>
+                </div>
+                <!-- Logout, Back, Submit -->
+                <div class="row fixed-bottom justify-content-center" style="margin-bottom: 30px;">
+                  <!-- Logout -->
+                  <div class="col-4 text-center">
+                    <button kendoButton class="tenInchScreenFooterButtons text-white logoutButton"
+                      rounded="large" size="large" fillMode="outline">
+                      <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+                      Logout
+                    </button>
+                  </div>
+                  <!-- Submit -->
+                  <div class="col-4 text-center">
+                    <button kendoButton class="tenInchScreenFooterButtons text-white submitButton"
+                      rounded="large" size="large" fillMode="outline">
+                      <fa-icon [icon]="faCheck" style="margin-right: 10px;"></fa-icon>
+                      Submit
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

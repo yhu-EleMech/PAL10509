@@ -1,0 +1,47 @@
+.requestedVolumeFiveInchScreen {
+  width: 500px;
+  font-size: 32px;
+  text-align: center;
+  border: none;
+  border-bottom: 2px solid #000;
+  input {
+    width: 500px;
+    font-size: 48pt !important;
+    text-align: center;
+  }
+}
+
+.requestedVolumeTenInchScreen {
+  width: 300px;
+
+  input {
+    width: 300px;
+    font-size: 60pt !important;
+    text-align: center;
+  }
+}
+
+.simple-keyboard .hg-button {
+  height: 80px !important;
+  font-size: 40pt !important;
+}
+
+
+/***************** Keyboard *****************/
+/* #region */
+
+// 5" screen
+/*
+.simple-keyboard .hg-button {
+  height: 60px !important;
+  font-size: 20pt !important;
+}
+*/
+// 10" screen
+// .simple-keyboard .hg-button {
+//   height: 80px !important;
+//   font-size: 40pt !important;
+// }
+
+/* #endregion */
+

@@ -1,0 +1,91 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Header -->
+      <div class="row justify-content-center">
+        <div class="col text-center portalogicBlue">
+          <span class="fiveInchScreenBold">{{ title }}</span>
+        </div>
+      </div>
+      <!-- Address -->
+      <div class="row justify-content-center" style="margin-top: 100px;">
+        <div class="col-11">
+          <span class="fiveInchScreenSmall">
+            Address
+          </span>
+        </div>
+      </div>
+      <!-- Address input -->
+      <div class="row justify-content-center">
+        <div class="col-11">
+          <kendo-maskedtextbox #addressChild [value]="address" (focus)="addressFocus()"
+            class="addPickupFiveInchScreenAddress">
+          </kendo-maskedtextbox>
+        </div>
+      </div>
+      <!-- City -->
+      <div class="row justify-content-center">
+        <div class="col-11">
+          <span class="fiveInchScreenSmall">
+            City
+          </span>
+        </div>
+      </div>
+      <!-- City input -->
+      <div class="row justify-content-center">
+        <div class="col-11">
+          <kendo-maskedtextbox #cityChild [value]="city" (focus)="cityFocus()" class="addPickupFiveInchScreenCity">
+          </kendo-maskedtextbox>
+        </div>
+      </div>
+      <!-- Volume -->
+      <div class="row justify-content-center">
+        <div class="col-11">
+          <span class="fiveInchScreenSmall">
+            Volume
+          </span>
+        </div>
+      </div>
+      <!-- Volume - input -->
+      <div class="row justify-content-center">
+        <!-- input -->
+        <div class="col-4">
+          <kendo-numerictextbox #volumeChild [value]="volume" [spinners]="false" [format]="'n0'" [min]="1" [max]="99999"
+            [autoCorrect]="'true'" (focus)="volumeFocus()" class="addPickupTenInchScreenNumber">
+          </kendo-numerictextbox>
+        </div>
+        <!-- Unit -->
+        <div class="col-7 my-auto">
+          <span class="fiveInchScreenSmall">{{ config?.unitName
+            }}</span>
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="fixed-bottom">
+      <div class="container-fluid">
+        <div class="row justify-content-center mb-4">
+          <!-- press enter to accept -->
+          <div class="col text-center">
+            <span class="fiveInchScreenSmall">press </span>
+            <img src="assets/Enter_button.png" class="fiveInchScreenKeypadButton" />
+            <span class="fiveInchScreenSmall"> to
+              accept</span>
+          </div>
+          <!-- press start to add -->
+          <div class="col text-center" *ngIf="allowReturn">
+            <span class="fiveInchScreenSmall">
+              press
+              <fa-icon [icon]="faArrowDown"></fa-icon>
+              to return
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+  </div>
+</main>

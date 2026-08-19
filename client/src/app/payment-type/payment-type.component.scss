@@ -1,0 +1,27 @@
+.cc-text {
+    position: absolute;
+    top: 21.5rem;
+}
+
+.an-text {
+    position: absolute;
+    top: 13.5rem;
+}
+
+.payment-layout {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+.payment-type-btns {
+    font-family: Roboto, sans-serif;
+    font-weight: 700;
+    font-size: 48pt;
+    text-transform: uppercase;
+}
+
+.btn-images {
+    max-width: 100px;
+    height: auto;
+}

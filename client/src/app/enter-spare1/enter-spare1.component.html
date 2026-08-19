@@ -1,0 +1,104 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Header -->
+      <div class="row justify-content-center">
+        <div class="col text-center portalogicBlue">
+          <span class="fiveInchScreenBold">
+            ENTER {{ configFile.spare1Name }}
+          </span>
+        </div>
+      </div>
+      <div class="row justify-content-center" style="margin-top: 20px;">
+        <!-- Spare1 -->
+        <div class="col text-center">
+          <kendo-maskedtextbox #spare1Child [value]="spare1" [mask]="spare1Mask" [prompt]="''" [maskOnFocus]="false"
+            class="spare1FiveInchScreen" (focus)="spare1Focus()">
+          </kendo-maskedtextbox>
+        </div>
+      </div>
+      <div class="row justify-content-center" style="margin-top: 30px;">
+        <div class="col text-center">
+          <span class="fiveInchScreenRegular">then press
+          </span>
+          <img src="assets/Enter_button.png" class="fiveInchScreenKeypadButtonLarge" />
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="fixed-bottom">
+      <div class="container-fluid">
+        <div class="row justify-content-center mb-3">
+          <div class="col text-center">
+            <span class="fiveInchScreenSmall">press </span>
+            <img src="assets/Clear_button.png" class="fiveInchScreenKeypadButton" />
+            <span class="fiveInchScreenSmall"> to
+              delete</span>
+          </div>
+        </div>
+        <div class="row justify-content-center mb-3">
+          <div class="col text-center">
+            <span class="fiveInchScreenSmall">press </span>
+            <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButton" />
+            <span class="fiveInchScreenSmall"> to
+              logout</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div *ngIf="config?.keypadUsed">
+      <div class="container-fluid">
+        <!-- Header -->
+        <div class="row justify-content-center">
+          <div class="col text-center portalogicBlue">
+            <span class="tenInchScreenBold">
+              ENTER SPARE1 NUMBER
+            </span>
+            <span>
+            </span>
+          </div>
+        </div>
+        <!-- Input -->
+        <div class="row justify-content-center" style="margin-top: 10px;">
+          <div class="col text-center">
+            <kendo-maskedtextbox #spare1Child [value]="kbValue" class="spare1TenInchScreen">
+            </kendo-maskedtextbox>
+          </div>
+        </div>
+        <!-- Keyboard -->
+        <div class="row justify-content-center" style="margin-top: 20px;">
+          <!-- Keyboard -->
+          <div class="col text-center">
+            <div class="simple-keyboard"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <footer class="fixed-bottom">
+        <!-- press Enter to submit -->
+        <div class="row justify-content-center" style="margin-top: 30px;">
+          <div class="col text-center">
+            <span class="fiveInchScreenRegular">press
+            </span>
+            <img src="assets/Enter_button.png" class="fiveInchScreenKeypadButtonLarge" />
+            <span class="fiveInchScreenRegular"> to submit
+            </span>
+          </div>
+        </div>
+        <!-- presss STOP to logout -->
+        <div class="row justify-content-center mb-3">
+          <div class="col text-center">
+            <span class="fiveInchScreenRegular">press </span>
+            <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButtonLarge" />
+            <span class="fiveInchScreenRegular"> to
+              logout</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,24 @@
+.spare5FiveInchScreen {
+  width: 300px;
+
+  input {
+    width: 300px;
+    font-size: 36pt;
+    text-align: center;
+  }
+}
+
+.spare5TenInchScreen {
+  width: 1000px;
+
+  input {
+    width: 1000px;
+    font-size: 50pt;
+    text-align: center;
+  }
+}
+
+.simple-keyboard .hg-button {
+  height: 60px !important;
+  font-size: 20pt !important;
+}

@@ -1,0 +1,108 @@
+barcode_reader:
+  debug: false
+  used: false
+dispensing:
+  flow_acc_equals_requested_volume: false
+  flow_acc_equals_truck_capacity: false
+  flush_valve_used: false
+  requested_volume_equals_truck_capacity: false
+  simulate_flow: false
+eport:
+  card_swipe_timeout: 120
+  conn_lost_timeout: 60
+  debug: false
+  enter_PIN_used: false
+  used: false
+eth_socket:
+  debug: false
+  keep_alive_interval: 30
+  port: 10000
+  timeout: 30000
+  use_keep_alive: false
+  used: false
+general:
+  accounts_used: true
+  black_list_removal_delay: 60
+  black_list_removal_delay_used: false
+  black_list_used: false
+  job_number: ELEMISC1
+  manifest_pickup_used: false
+  node_app_used: true
+  trucks_used: false
+keypad:
+  debug: false
+  type: 1
+  used: false
+mo_lvk204_25:
+  conn_lost_timeout: 120
+  debug: false
+  used: false
+modbus_plc:
+  adv_debug: false
+  debug: false
+  port: 502
+  timeout: 5
+  used: false
+plc:
+  ab_prot: 3
+  custom_scada_used: false
+  debug: false
+  fill_points_used: false
+  flow_cond_used: false
+  flow_ph_used: false
+  high_level_used: false
+  multi_station_plc_second: false
+  multi_station_plc_used: false
+  order_spare9_used: false
+  sampling_used: false
+  scada_wait_timeout: 10
+  used: false
+printer:
+  access_number_num_show: 3
+  adv_debug: false
+  auto_print_receipt: false
+  conceal_access_number: false
+  conn_lost_timeout: 60
+  debug: false
+  hide_flow: false
+  hide_ph: false
+  num_receipts: 1
+  show_manifest: false
+  used: false
+prox_card:
+  debug: false
+  non_standard_card_format: false
+  non_swipe_card: false
+  type: 1
+  used: false
+sampler:
+  conn_lost_timeout: 60
+  debug: false
+  sample_vol: 500
+  total_num_bottles: 24
+  used: false
+screen:
+  auto_manual_fill_screen_used: false
+  bill_acceptor_used: false
+  card_swipe_login: false
+  coins_used: false
+  initial_nozzle_type_num: 1
+  initial_payment_type_num: 1
+  key_fob_used: false
+  nozzle_type_screen_used: false
+  nozzle_type_string_1: BOTTOM FILL
+  nozzle_type_string_2: TOP LOADER
+  nozzle_type_string_3: 40 C
+  nozzle_type_string_4: CITY
+  prox_card_used: false
+webrelay:
+  adv_debug: false
+  debug: false
+  input_4_alarm_name: Low Temperature Alarm
+  input_4_alarm_used: false
+  mcp_used: false
+  port: 502
+  timeout: 5
+  ups_used: false
+  used: true
+  x410_used: true

@@ -1,0 +1,433 @@
+<main>
+  <section class="secondaryBackground">
+    <!-- 5" Screen -->
+    <div *ngIf="config?.fiveInchScreenUsed" class="backgroundBlur">
+      <!----------------------------------------- Start Button ----------------------------------------->
+      <div *ngIf="config?.homeScreenStartUsed">
+        <div *ngIf="config?.keypadUsed">
+          <div class="container-fluid">
+            <!-- Portalogic Logo -->
+            <div class="row justify-content-center" style="margin-top: 130px;">
+              <div class="col text-center" *ngIf="!config?.floLogicUsed">
+                <img src="assets/Portalogic_Logo_2_Color_RGB_475x84.png" />
+              </div>
+              <div class="col text-center" *ngIf="config?.floLogicUsed">
+                <img src="assets/SAVECO_500X110.png" />
+              </div>
+            </div>
+            <!-- Start Button -->
+            <div class="row justify-content-center" style="margin-top: 60px;">
+              <!-- press Start -->
+              <div class="col text-center my-auto">
+                <span class="fiveInchScreenBold">Press </span>
+                <img src="assets/Start_button.png" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="!config?.keypadUsed">
+          <div class="container-fluid" style="padding-top: 6rem;">
+            <!-- Portalogic Logo -->
+            <div class="row justify-content-center">
+              <div class="col text-center" *ngIf="!config?.floLogicUsed">
+                <img src="assets/Portalogic-Logo-RGB_White.png"
+                  style="width: 500px; filter: drop-shadow(2px 5px 4px #000000)" />
+              </div>
+              <div class="col text-center" *ngIf="config?.floLogicUsed">
+                <img src="assets/SAVECO_500X110.png" />
+              </div>
+            </div>
+            <!-- Start Button -->
+            <div class="row justify-content-center" style="margin-top: 60px;">
+              <!-- press Start -->
+              <div class="col text-center my-auto">
+                <div class="mx-auto pressHereToBegin">
+                  <span class="tenInchScreenSmall tapHereText no-cursor noselect" style="font-size: 3rem !important;">
+                    Press Start To Begin
+                  </span>
+                  <p class="connection-text" style="text-transform: none !important;">
+                    Use keypad to navigate.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <img src="assets/1_button.png" class="hidden-image" style="max-width: 100px; height: auto;"
+              (click)="logoClick()" />
+            <!-- Help -->
+            <!-- <button kendoButton type="button" [rounded]="'none'" [size]="'large'" (click)="openHelpModal();"
+              class="appbar-button-icon py-auto px-2">
+              ?
+            </button> -->
+            <!-- <div *ngIf="isModalOpen" class="modal-backdrop" (click)="closeHelpModal()"></div>
+            <div *ngIf="isModalOpen" class="modal-dialog" role="dialog">
+              <div class="modal-content">
+                <h2>Help</h2>
+                <p>random stuff here</p>
+                <button (click)="closeHelpModal()">Close</button>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </div>
+      <!----------------------------------------- Start Button with Print Receipt ----------------------------------------->
+      <div *ngIf="config?.homeScreenStartPrintUsed">
+        <div class="container-fluid">
+          <!-- Portalogic Logo -->
+          <div class="row justify-content-center" style="margin-top: 60px;">
+            <div class="col text-center" *ngIf="!config?.floLogicUsed">
+              <img src="assets/Portalogic_Logo_2_Color_RGB_475x84.png" />
+            </div>
+            <div class="col text-center" *ngIf="config?.floLogicUsed">
+              <img src="assets/SAVECO_500X110.png" />
+            </div>
+          </div>
+          <!-- Press Start to login -->
+          <div class="row justify-content-center" style="margin-top: 60px;">
+            <div class="col my-auto ms-4">
+              <span class="fiveInchScreenBold">Press </span>
+              <img src="assets/Start_button.png" />
+              <span class="fiveInchScreenBold"> to login</span>
+            </div>
+          </div>
+          <!-- Press Clear for receipt -->
+          <div class="row justify-content-center" style="margin-top: 60px;">
+            <div class="col my-auto ms-4">
+              <span class="fiveInchScreenBold">Press </span>
+              <img src="assets/Clear_button.png" />
+              <span class="fiveInchScreenBold"> for receipt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!----------------------------------------- Swipe Card Login ----------------------------------------->
+      <div *ngIf="config?.homeScreenProxCardUsed">
+        <div class="container-fluid">
+          <!-- Portalogic Logo -->
+          <div class="row justify-content-center" style="margin-top: 130px;">
+            <div class="col text-center" *ngIf="!config?.floLogicUsed">
+              <img src="assets/Portalogic_Logo_2_Color_RGB_475x84.png" />
+            </div>
+            <div class="col text-center" *ngIf="config?.floLogicUsed">
+              <img src="assets/SAVECO_500X110.png" />
+            </div>
+          </div>
+          <!-- Instruction -->
+          <div class="row justify-content-center" style="margin-top: 60px;">
+            <div class="col text-center my-auto">
+              <span class="fiveInchScreenBold">Swipe card to begin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!----------------------------------------- Scan Card Login ----------------------------------------->
+      <div *ngIf="config?.rfidCardsUsed">
+        <div class="container-fluid">
+          <!-- Portalogic Logo -->
+          <div class="row justify-content-center" style="margin-top: 130px;">
+            <div class="col text-center" *ngIf="!config?.floLogicUsed">
+              <img src="assets/Portalogic_Logo_2_Color_RGB_475x84.png" />
+            </div>
+            <div class="col text-center" *ngIf="config?.floLogicUsed">
+              <img src="assets/SAVECO_500X110.png" />
+            </div>
+          </div>
+          <!-- Instruction -->
+          <div class="row justify-content-center" style="margin-top: 60px;">
+
+            <div class="col text-center my-auto">
+              <span class="fiveInchScreenBold">Scan card to begin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!----------------------------------------- Fill Points ----------------------------------------->
+      <div *ngIf="config?.fillPointsUsed">
+        <div class="container-fluid">
+          <!-- Portalogic Logo -->
+          <div class="row justify-content-center" style="margin-top: 30px;">
+            <div class="col text-center" *ngIf="!config?.floLogicUsed">
+              <img src="assets/Portalogic_Logo_2_Color_RGB_475x84.png" />
+            </div>
+            <div class="col text-center" *ngIf="config?.floLogicUsed">
+              <img src="assets/SAVECO_500X110.png" />
+            </div>
+          </div>
+          <!-- Instructions -->
+          <div class="row justify-content-center" style="margin-top: 35px;">
+            <div class="col text-center my-auto">
+              <span class="fiveInchScreenRegular" *ngIf="fillPointAllInUse">Use keypad to select station</span>
+              <span class="fiveInchScreenRegular" *ngIf="!fillPointAllInUse">Both stations in use</span>
+            </div>
+          </div>
+          <!-- Fill Point One -->
+          <div class="row justify-content-center" style="margin-top: 30px;">
+            <!-- Button Image -->
+            <div class="col-2 text-end my-auto text-danger">
+              <img src="assets/1_button.png" class="fiveInchKeypadButton" />
+            </div>
+            <!-- Ready -->
+            <div class="col-4 my-auto text-success" *ngIf="!fillPointOneInUse">
+              <span class="fiveInchFlowStatus">Ready</span>
+            </div>
+            <!-- In Use -->
+            <div class="col-3 my-auto text-danger" *ngIf="fillPointOneInUse">
+              <span class="fiveInchFlowStatus">In Use</span>
+            </div>
+            <!-- Flow -->
+            <div class="col-7 my-auto" *ngIf="fillPointOneInUse">
+              <span class="fiveInchFlowDisp">{{ flowAcc1 | number }}/{{ fillPointOneReqVol | number }} {{
+                config?.unitName
+                }}</span>
+            </div>
+          </div>
+          <!-- Fill Point Two -->
+          <div class="row justify-content-center" style="margin-top: 20px;">
+            <!-- Button Image -->
+            <div class="col-2 text-end my-auto text-danger">
+              <img src="assets/2_button.png" class="fiveInchKeypadButton" />
+            </div>
+            <!-- Ready -->
+            <div class="col-4 my-auto text-success" *ngIf="!fillPointTwoInUse">
+              <span class="fiveInchFlowStatus">Ready</span>
+            </div>
+            <!-- In Use -->
+            <div class="col-3 my-auto text-danger" *ngIf="fillPointTwoInUse">
+              <span class="fiveInchFlowStatus">In Use</span>
+            </div>
+            <!-- Flow -->
+            <div class="col-7 my-auto" *ngIf="fillPointTwoInUse">
+              <span class="fiveInchFlowDisp">{{ flowAcc2 | number }}/{{ fillPointTwoReqVol | number }} {{
+                config?.unitName
+                }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 10" Screen -->
+    <div *ngIf="config?.tenInchScreenUsed">
+      <!----------------------------------------- Start Button ----------------------------------------->
+      <div *ngIf="config?.homeScreenStartUsed">
+        <div *ngIf="config?.keypadUsed">
+          <div class="container-fluid">
+            <!-- Portalogic Logo -->
+            <div class="row justify-content-center" style="margin-top: 255px;">
+              <div class="col text-center">
+                <img src="assets/Portalogic_Logo_2_Color_RGB_475x84.png" />
+              </div>
+            </div>
+            <!-- Start Button -->
+            <div class="row justify-content-center" style="margin-top: 60px;">
+              <!-- press Start -->
+              <div class="col text-center my-auto">
+                <span class="tenInchScreenBold">Press </span>
+                <img src="assets/Start_button.png" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="!config?.keypadUsed">
+          <div class="container-fluid">
+            <!-- Portalogic Logo -->
+            <div class="row justify-content-center" style="margin-top: 230px;">
+              <div class="col text-center">
+                <img src="assets/Portalogic-Logo-RGB_Trans_600x106.png" (click)="logoClick()" />
+              </div>
+            </div>
+            <!-- Start Button -->
+            <div class="row justify-content-center" style="margin-top: 60px;">
+              <!-- press Start -->
+              <div class="col text-center my-auto">
+                <div class="mx-auto pressHereToBegin" (click)="startButtonPressed();" *ngIf="!fillPointOneInUse">
+                  <span class="tenInchScreenSmall">
+                    Tap Here To Begin CCCC
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!----------------------------------------- Swipe Card Login ----------------------------------------->
+      <div *ngIf="config?.homeScreenProxCardUsed">
+        <div class="container-fluid">
+          <!-- Portalogic Logo -->
+          <div class="row justify-content-center" style="margin-top: 170px;">
+            <div class="col text-center" *ngIf="config?.floLogicUsed">
+              <img src="assets/SAVECO_500X110.png" />
+            </div>
+            <div class="col text-center" *ngIf="!config?.floLogicUsed">
+              <img src="assets/Portalogic_Logo_2_Color_RGB_475x84.png" />
+            </div>
+          </div>
+          <!-- Instruction -->
+          <div class="row justify-content-center" style="margin-top: 170px;">
+            <div class="col text-center my-auto">
+              <span class="tenInchScreenBold">Swipe card to begin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!----------------------------------------- Fill Points ----------------------------------------->
+      <div *ngIf="config?.fillPointsUsed">
+        <div class="container-fluid">
+          <!-- Portalogic Logo -->
+          <div class="row justify-content-center" style="margin-top: 30px;">
+            <div class="col text-center">
+              <img src="assets/Portalogic_Logo_2_Color_RGB_475x84.png" (dblclick)="adminLogin();" />
+            </div>
+          </div>
+          <!-- Instructions -->
+          <div class="row justify-content-center" style="margin-top: 35px;">
+            <div class="col text-center my-auto">
+              <span class="tenInchScreenRegular" *ngIf="fillPointAllInUse">Select side to fill from</span>
+              <span class="tenInchScreenRegular" *ngIf="!fillPointAllInUse">Both sides are in use</span>
+            </div>
+          </div>
+          <!-- Note -->
+          <div class="row justify-content-center" style="margin-top: 10px;">
+            <div class="col text-center my-auto">
+              <span class="tenInchScreenSmaller">
+                <fa-icon class="text-danger" [icon]="faExclamationTriangle"></fa-icon>
+                Drain valves must be closed before proceeding
+              </span>
+              <span class="tenInchScreenSmaller" *ngIf="config?.showSpanishTextUsed">
+                <br />
+                <i>
+                  Válvulas de drenaje deben estar cerradas antes de continuar
+                </i>
+              </span>
+            </div>
+          </div>
+          <!-- Fill Points -->
+          <div class="row justify-content-center" style="margin-top: 30px;">
+            <!-- Left Side -->
+            <div class="col-6 text-center text-white">
+              <!-- Unused -->
+              <div class="mx-auto fillPointSelection" (click)="fillPointOneClick();" *ngIf="!fillPointOneInUse">
+                <br />
+                <span class="tenInchScreenSmall">
+                  Left Side
+                </span>
+                <br />
+                <i class="tenInchScreenSmaller" *ngIf="config?.showSpanishTextUsed">
+                  Lado ízquierdo
+                </i>
+                <br />
+                <br />
+                <div class="mx-auto fillPointSelectionStatus">
+                  <span class="tenInchScreenSmall">
+                    OPEN
+                  </span>
+                  <br />
+                  <i class="tenInchScreenSmaller" *ngIf="config?.showSpanishTextUsed">
+                    ABIERTA
+                  </i>
+                </div>
+                <br />
+                <br />
+              </div>
+              <!-- Used -->
+              <div class="mx-auto fillPointSelection text-center" *ngIf="fillPointOneInUse">
+                <br />
+                <span class="tenInchScreenSmall">
+                  Left Side
+                </span>
+                <br />
+                <i class="tenInchScreenSmaller" *ngIf="config?.showSpanishTextUsed">
+                  Lado ízquierdo
+                </i>
+                <table class="mx-auto tenInchScreenSmall mt-3">
+                  <tbody>
+                    <tr>
+                      <td style="border-bottom: solid 4px;">
+                        {{ flowAcc1 | number }}
+                      </td>
+                      <td rowspan="2" style="padding: 0 15px;">
+                        Barrels
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        {{ fillPointOneReqVol| number }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <br />
+              </div>
+            </div>
+            <!-- Right Side -->
+            <div class="col-6 text-center text-white">
+              <!-- Unsed -->
+              <div class="mx-auto fillPointSelection" (click)="fillPointTwoClick();" *ngIf="!fillPointTwoInUse">
+                <br />
+                <span class="tenInchScreenSmall">
+                  Right Side
+                </span>
+                <br />
+                <i class="tenInchScreenSmaller" *ngIf="config?.showSpanishTextUsed">
+                  Lado derecho
+                </i>
+                <br />
+                <br />
+                <div class="mx-auto fillPointSelectionStatus">
+                  <span class="tenInchScreenSmall">
+                    OPEN
+                  </span>
+                  <br />
+                  <i class="tenInchScreenSmaller" *ngIf="config?.showSpanishTextUsed">
+                    ABIERTA
+                  </i>
+                </div>
+                <br />
+                <br />
+              </div>
+              <!-- Used -->
+              <div class="mx-auto fillPointSelection text-center" *ngIf="fillPointTwoInUse">
+                <br />
+                <span class="tenInchScreenSmall">
+                  Right Side
+                </span>
+                <br />
+                <i class="tenInchScreenSmaller" *ngIf="config?.showSpanishTextUsed">
+                  Lado derecho
+                </i>
+                <table class="mx-auto tenInchScreenSmall mt-3">
+                  <tbody>
+                    <tr>
+                      <td style="border-bottom: solid 4px;">
+                        {{ flowAcc2 | number }}
+                      </td>
+                      <td rowspan="2" style="padding: 0 15px;">
+                        Barrels
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        {{ fillPointTwoReqVol| number }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <br />
+              </div>
+            </div>
+            <!-- <div class="col-2 text-end my-auto text-danger">
+            <img src="assets/1_button.png" class="tenInchKeypadButton" />
+          </div>
+          <div class="col-4 my-auto text-success" *ngIf="!fillPointOneInUse">
+            <span class="tenInchFlowStatus">Ready</span>
+          </div>
+          <div class="col-3 my-auto text-danger" *ngIf="fillPointOneInUse">
+            <span class="tenInchFlowStatus">In Use</span>
+          </div>
+          <div class="col-7 my-auto" *ngIf="fillPointOneInUse">
+            <span class="tenInchFlowDisp">{{ flowAcc1 }}/{{ fillPointOneReqVol }} {{ config?.unitName }}</span>
+          </div> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

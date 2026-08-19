@@ -1,0 +1,48 @@
+<main>
+  <!-- 5" Screen -->
+  <div *ngIf="config?.fiveInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Top Logo -->
+      <div class="row justify-content-center" style="margin-top: 10px;">
+        <div class="col text-center">
+          <img src="assets/Portalogic_Logo_2_Color_RGB_250x44.png" />
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="row justify-content-center" style="margin-top: 110px;">
+        <div class="col text-center">
+          <span class="fiveInchScreenRegular">Please contact the office</span>
+        </div>
+      </div>
+      <div class="row justify-content-center" style="margin-top: 10px;">
+        <!-- Station Closed -->
+        <div class="col text-center">
+          <span class="fiveInchScreenBold">STATION CLOSED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 10" Screen -->
+  <div *ngIf="config?.tenInchScreenUsed">
+    <div class="container-fluid">
+      <!-- Top Logo -->
+      <div class="row justify-content-center" style="margin-top: 20px;">
+        <div class="col text-center">
+          <img src="assets/Portalogic_Logo_2_Color_RGB_475x84.png" />
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="row justify-content-center" style="margin-top: 160px;">
+        <div class="col text-center">
+          <span class="tenInchScreenRegular">Please contact the office</span>
+        </div>
+      </div>
+      <div class="row justify-content-center" style="margin-top: 20px;">
+        <!-- Station Closed -->
+        <div class="col text-center">
+          <span class="tenInchScreenBold">STATION CLOSED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

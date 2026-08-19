@@ -1,0 +1,111 @@
+<main>
+  <section class="secondaryBackground">
+    <!-- 5" Screen -->
+    <div *ngIf="config?.fiveInchScreenUsed" class="backgroundBlur">
+      <div class="hero-one">
+        <div class="split-screen">
+          <div class="left-side">
+            <div class="row">
+              <div class="container-fluid keypadLayout payment-layout">
+                <!-- Header -->
+                <div class="row justify-content-center" style="margin: auto">
+                  <div class="col text-center main-text">
+                    <span class="fiveInchScreenBold instruction-text no-cursor noselect">
+                      SELECT VALVE
+                    </span>
+                  </div>
+                </div>
+                <!-- Logout, Submit -->
+                <div class="row nav-buttons" style="margin: auto !important">
+                  <!-- Logout -->
+                  <!-- <div class="col-4 text-center">
+                                            <button kendoButton (click)="logout();" 
+                                              class="fiveInchScreenFooterButtons text-white logoutButton" rounded="large" size="large"
+                                              fillMode="outline">
+                                              <fa-icon [icon]="faSignOut" style="margin-right: 10px;"></fa-icon>
+                                              Logout
+                                            </button>
+                                          </div>-->
+                  <div class="payment-type d-flex">
+                    <!-- Keyboard -->
+                    <div class="justify-content-center">
+                      <!-- Keyboard -->
+                      <div class="col text-center">
+                        <div class="simple-keyboard" style="display: none !important;"></div>
+                      </div>
+                    </div>
+                    <div class="payment-type-btns sub-text">
+                      <div class="">
+                        <div class="ptype-style">
+                          <img src="assets/1_button.png" class="btn-images" alt="Access Number Button"/>
+                          <span class="no-cursor noselect" style="font-size: 3rem !important;">{{ fillPointOne }}</span>
+                        </div>
+                        <div class="ptype-style">
+                          <img src="assets/2_button.png" class="btn-images" alt="Credit Card Button"/>
+                          <span class="no-cursor noselect" style="font-size: 3rem !important;">{{ fillPointTwo }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 10" Screen -->
+    <div *ngIf="config?.tenInchScreenUsed">
+      <div *ngIf="config?.keypadUsed">
+        <div class="container-fluid">
+          <!-- Header -->
+          <div class="row justify-content-center">
+            <div class="col text-center portalogicBlue">
+              <span class="tenInchScreenBold">
+                ENTER SPARE5 NUMBER
+              </span>
+              <span>
+              </span>
+            </div>
+          </div>
+          <!-- Input -->
+          <div class="row justify-content-center" style="margin-top: 10px;">
+            <div class="col text-center">
+              <kendo-maskedtextbox #spare5Child [value]="kbValue" class="spare5TenInchScreen">
+              </kendo-maskedtextbox>
+            </div>
+          </div>
+          <!-- Keyboard -->
+          <div class="row justify-content-center" style="margin-top: 20px;">
+            <!-- Keyboard -->
+            <div class="col text-center">
+              <div class="simple-keyboard"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Footer -->
+        <footer class="fixed-bottom">
+          <!-- press Enter to submit -->
+          <div class="row justify-content-center" style="margin-top: 30px;">
+            <div class="col text-center">
+              <span class="fiveInchScreenRegular">press
+              </span>
+              <img src="assets/Enter_button.png" class="fiveInchScreenKeypadButtonLarge" />
+              <span class="fiveInchScreenRegular"> to submit
+              </span>
+            </div>
+          </div>
+          <!-- presss STOP to logout -->
+          <div class="row justify-content-center mb-3">
+            <div class="col text-center">
+              <span class="fiveInchScreenRegular">press </span>
+              <img src="assets/Stop_button.png" class="fiveInchScreenKeypadButtonLarge" />
+              <span class="fiveInchScreenRegular"> to
+                logout</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </section>
+</main>
