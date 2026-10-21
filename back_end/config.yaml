@@ -25,7 +25,7 @@ general:
   black_list_removal_delay: 60
   black_list_removal_delay_used: false
   black_list_used: false
-  job_number: ELEMISC1
+  job_number: PAL10509 - Toas, NM
   manifest_pickup_used: false
   node_app_used: true
   trucks_used: false
@@ -103,6 +103,6 @@ webrelay:
   mcp_used: false
   port: 502
   timeout: 5
-  ups_used: false
+  ups_used: true
   used: true
   x410_used: true
